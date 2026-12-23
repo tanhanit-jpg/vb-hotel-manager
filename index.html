@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VB Hotel Manager</title>
+<meta name="description" content="Phần mềm quản lý khách sạn, nhà nghỉ nhiều chi nhánh">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23F0562B'/%3E%3Cpath d='M9 24V9h9v15M18 14h5v10M7 24h18M12 13h3M12 17h3' stroke='%23fff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B1437;--mut:#56607D;--line:#0b143714;--card:#ffffffd9;--solid:#fff;--soft:#E9EFFC;--bg:#EEF3FF;--blue:#1A73E8;--blue2:#3F83F8;--red:#E5352B;--redS:#FDE3E1;--redT:#B3261E;--green:#1E8E3E;--greenS:#DDF3E3;--greenT:#146C2E;--yel:#FBBC04;--yelS:#FEF0C3;--yelT:#7A4F00;--blueS:#DCE8FD;--blueT:#1557B0;--sh:0 8px 28px #1b2b6b17;color-scheme:light}
+.dark{--ink:#EEF2FF;--mut:#A3ADCB;--line:#ffffff1c;--card:#171f38d9;--solid:#151C33;--soft:#232D4D;--bg:#080D1D;--redS:#4A1D20;--redT:#FFB4AC;--greenS:#153C24;--greenT:#8FE0A6;--yelS:#463610;--yelT:#FFD978;--blueS:#1B3463;--blueT:#A9C8FF;--sh:0 8px 28px #0006;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font:500 15px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100dvh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(50vmax 40vmax at 0 0,#f8a7a18c,transparent 70%),radial-gradient(45vmax 45vmax at 105% 38%,#fbd06c80,transparent 70%),radial-gradient(55vmax 45vmax at 0 100%,#8fb2fa99,transparent 70%),radial-gradient(40vmax 35vmax at 100% 100%,#a9dfb980,transparent 70%)}
+.dark:before{opacity:.28}
+button,input,select,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3f83f899;outline-offset:1px}
+h1,h2,h3,.n{font-family:Montserrat,Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{max-width:1280px;margin:0 auto;padding:12px 14px calc(104px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid #ffffff80;border-radius:20px;box-shadow:var(--sh);padding:16px}.dark .card{border-color:var(--line)}
+.top{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:14px;position:sticky;top:8px;z-index:20;backdrop-filter:blur(14px)}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#E5352B,#FB8C00);display:grid;place-items:center;color:#fff;box-shadow:0 6px 14px #e5352b4d;flex:none}
+.top .t{min-width:0;flex:1;text-align:left}.top .t b{font:800 16px/1.2 Montserrat,sans-serif;display:flex;align-items:center;gap:4px}.top .t b span,.el{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top small,.m{color:var(--mut);font-size:13px}
+.top small{display:block}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:6px 12px;font-weight:600;font-size:13px;background:var(--soft);white-space:nowrap}.pill svg.i{width:15px;height:15px}
+.g>*,.d2>*{min-width:0}span.pill,button.pill{display:inline-flex}.pill.r{background:var(--redS);color:var(--redT)}.pill.g{background:var(--greenS);color:var(--greenT)}.pill.y{background:var(--yelS);color:var(--yelT)}.pill.b{background:var(--blueS);color:var(--blueT)}
+button.pill{min-height:38px}.pill.on{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff}
+.nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;padding:6px;gap:2px;backdrop-filter:blur(18px);max-width:560px;margin:auto}
+.nav button{flex:1;display:grid;justify-items:center;gap:3px;padding:8px 2px;border-radius:15px;font-size:11px;font-weight:600;color:var(--mut);min-width:0;white-space:nowrap}
+.nav button.on{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 6px 16px #1a73e859}.nav .x{display:none}
+.h{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:4px 0 12px}.h h1{font-size:24px}.h h1 em{font-style:normal;background:linear-gradient(90deg,#E5352B,#F08A00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark .h h1 em{background:linear-gradient(90deg,#FF7A70,#FFC23D);-webkit-background-clip:text;background-clip:text}
+.row{display:flex;gap:8px;align-items:center}.wrap{flex-wrap:wrap}.sb{justify-content:space-between}.f1{flex:1;min-width:0}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}.scroll>*{flex:none}
+.g{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}.big{font-size:34px;font-weight:900}.mid{font-size:23px}
+.ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 16px;border-radius:14px;font-weight:700;background:var(--soft)}
+.btn.p{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 8px 18px #1a73e840}.btn.gr{background:linear-gradient(135deg,#1B8439,#137333);color:#fff;box-shadow:0 8px 18px #1e8e3e40}.btn.rd{background:var(--redS);color:var(--redT)}.btn.w{width:100%}.btn.s{min-height:38px;padding:6px 12px;font-size:13px;border-radius:11px}
+.btn:disabled{opacity:.55;cursor:default}
+.fl{font:800 13px Montserrat,sans-serif;color:var(--mut);margin:14px 0 8px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:9px}
+.rm{border-radius:15px;padding:9px 8px;text-align:left;min-height:92px;display:flex;flex-direction:column;box-shadow:0 6px 14px #1b2b6b1f;position:relative;min-width:0;overflow:hidden}
+.rm b{font:800 18px/1 Montserrat,sans-serif}.rm i{font-style:normal;font-size:10px;font-weight:600;position:absolute;right:7px;top:8px}.rm .s{font-size:11.5px;font-weight:600;margin-top:6px;line-height:1.25}.rm svg{margin-top:auto;margin-left:auto;width:17px;height:17px}
+.rm b+i{max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rm.busy{background:linear-gradient(160deg,#EA4335,#C5221F);color:#fff}.rm.free{background:var(--solid)}.rm.dirty{background:linear-gradient(160deg,#FFD24A,#FBBC04);color:#3B2700}.rm.book{background:linear-gradient(160deg,#4C8DF6,#1A62D0);color:#fff}.rm.fix{background:#5F6883;color:#fff}.rm.over{outline:3px solid var(--yel);outline-offset:1px}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:9px}
+.pr{background:var(--card);border:2px solid transparent;border-radius:16px;padding:9px 8px;text-align:left;box-shadow:var(--sh);position:relative;min-width:0}.pr.on{border-color:var(--blue)}.pr .art{height:70px;display:grid;place-items:center}.pr .art svg{height:68px}.pr b{font-size:12.5px;line-height:1.25;display:block;min-height:31px}.pr .m{font-size:11px}.pr .c{color:var(--blueT);font-weight:700;font-size:13px}.pr .q{position:absolute;top:-6px;right:-4px;background:var(--red);color:#fff;border-radius:99px;min-width:25px;height:25px;display:grid;place-items:center;font-size:12px;font-weight:700;padding:0 6px}.pr:disabled{opacity:.45}
+.li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}.li:last-child{border:0}.li>:last-child{text-align:right}button.li{width:100%;text-align:left}
+.tot{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-radius:15px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}.tot .n{font-size:25px}
+.as{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:9px}.a1{display:flex;gap:9px;align-items:center;padding:10px;border-radius:16px;background:var(--card);border:2px solid transparent;text-align:left;box-shadow:var(--sh);min-width:0}.a1.bad{border-color:var(--red)}.a1 .ic{width:46px;height:52px;background:var(--soft)}.a1 .ic svg{width:27px;height:27px}.a1 b{font-size:13px;display:block;line-height:1.25}.a1 .m{font-size:11.5px}
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:3px}.seg button{flex:1;padding:9px 4px;border-radius:11px;font-weight:600;font-size:13.5px;min-height:42px}.seg button.on{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--mut)}label.f input,label.f select,label.f textarea,.in{display:block;width:100%;margin-top:5px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:16px;font-weight:500;color:var(--ink);min-height:46px}
+label.ck{display:flex;gap:10px;align-items:center;min-height:42px;font-weight:600}label.ck input{width:20px;height:20px;accent-color:var(--blue)}
+.mask{position:fixed;inset:0;background:#070b1c80;z-index:50;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--solid);width:100%;max-width:560px;max-height:93dvh;overflow:auto;border-radius:26px 26px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.sheet>.g{gap:12px}.sh{display:flex;gap:12px;align-items:center;margin-bottom:14px}.sh .bd{min-width:54px;height:54px;padding:0 6px;border-radius:16px;background:linear-gradient(160deg,#4C8DF6,#1A62D0);color:#fff;display:grid;place-items:center;font:800 18px Montserrat,sans-serif}.sh .bd.r{background:linear-gradient(160deg,#EA4335,#C5221F)}.sh h2{font-size:20px}
+.est{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--card)}.est .n{font-size:36px;font-weight:900;color:var(--blueT)}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:90;background:#0B1437;color:#fff;padding:12px 18px;border-radius:15px;font-weight:600;max-width:92vw;width:max-content;box-shadow:0 10px 30px #0005}.toast.e{background:#B3261E}.toast.k{background:#146C2E}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;color:var(--mut);font-weight:600;font-size:12px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.tw{overflow-x:auto}.ar{text-align:right}
+.al{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--yelS);color:var(--yelT);font-weight:600;font-size:13.5px;width:100%;text-align:left}.al.r{background:var(--redS);color:var(--redT)}.al.b{background:var(--blueS);color:var(--blueT)}
+.gate{min-height:100dvh;display:grid;place-items:center;padding:20px}.gate .card{width:100%;max-width:410px;background:var(--solid);padding:24px}
+.empty{text-align:center;color:var(--mut);padding:26px 10px}#print{display:none}
+.bars{display:flex;gap:4px;flex-wrap:wrap}.bars i{width:9px;height:20px;border-radius:3px;background:var(--soft)}.bars i.on{background:var(--red)}
+@media(min-width:900px){.app{padding:16px 24px 30px 236px;max-width:1500px}.nav{flex-direction:column;left:16px;right:auto;top:16px;bottom:16px;width:204px;margin:0;padding:12px;gap:4px;overflow:auto}.nav .x{display:flex}.nav button{flex:none;display:flex;justify-content:flex-start;gap:12px;font-size:14px;padding:12px 14px}.rooms{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}.rm{min-height:106px;padding:12px}.rm b{font-size:22px}.rm i{right:11px;top:12px;font-size:12px}.rm .s{font-size:13px}.d2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}.d4{grid-template-columns:repeat(4,1fr)}.mask{align-items:center}.sheet{border-radius:26px;padding:24px}.prods{grid-template-columns:repeat(auto-fill,minmax(116px,1fr))}.menu{display:none!important}.pr b{min-height:0;font-size:14px}}
+@media(max-width:899px){#clk{display:none}.rm i{top:auto;right:auto;left:8px;bottom:10px}.rm b+i{max-width:60%}.d2>*+*{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
+@media print{body{background:#fff;color:#000}body:before,#root,#modal,.toast{display:none!important}#print{display:block;font:13px/1.45 Arial,sans-serif;width:72mm;margin:0 auto}#print h2{text-align:center;font:700 17px Arial}#print .c{text-align:center}#print .l{display:flex;justify-content:space-between;gap:8px}#print hr{border:0;border-top:1px dashed #000;margin:6px 0}}
+</style>
+</head>
+<body>
+<div id="root"></div><div id="modal"></div><div id="print"></div>
+<script>
+function VBCore() {
+  var MIN = 6e4, H = 36e5, D = 864e5, TZ = 7 * H; // giờ Việt Nam
+  var ROLE = { clean: 0, desk: 1, manager: 2, owner: 3 };
+  var TABLES = ['branches', 'types', 'rooms', 'products', 'assets', 'users', 'sessions', 'stays', 'bookings', 'cash', 'shifts', 'stock', 'logs'];
+
+  /* ---------- tiện ích ---------- */
+  function fail(m) { var e = new Error(m); e.user = true; throw e; }
+  function dayOf(t) { return new Date(t + TZ).toISOString().slice(0, 10); }
+  function hourOf(t) { return new Date(t + TZ).getUTCHours(); }
+  function at(day, hm) { var p = String(hm).split(':'); return Date.parse(day + 'T00:00:00Z') - TZ + (+p[0]) * H + (+p[1] || 0) * MIN; }
+  function addDay(day, n) { return new Date(Date.parse(day + 'T00:00:00Z') + n * D).toISOString().slice(0, 10); }
+  function num(v, min, name) { v = Number(v); if (!isFinite(v)) v = 0; v = Math.round(v); if (min != null && v < min) fail((name || 'Số') + ' không hợp lệ'); if (v > 1e11) fail((name || 'Số') + ' quá lớn'); return v; }
+  function str(v, max) { return String(v == null ? '' : v).trim().slice(0, max || 200); }
+  function sum(a, f) { return a.reduce(function (s, x) { return s + (f ? f(x) : x); }, 0); }
+  function money(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; }
+  function hm(v, d) { v = str(v, 5); return /^([01]?\d|2[0-3]):[0-5]\d$/.test(v) ? v : d; }
+
+  /* ---------- bảng giá ---------- */
+  // Trả về {total, lines:[[tên, tiền]], due: giờ phải trả}
+  function calc(r, kind, tin, tout, guests, nights) {
+    var g = r.grace, m = Math.max(0, (tout - tin) / MIN), lines = [], due, units = 1;
+    function late(over) { // phí quá giờ, tối đa bằng giá ngày cho mỗi 24 giờ
+      if (over <= g) return null;
+      var d = Math.floor(over / 1440), rem = over - d * 1440, h = rem <= g ? 0 : Math.ceil((rem - g) / 60), f = h * r.late;
+      if (f >= r.day) { d++; f = 0; h = 0; }
+      return { d: d, h: h, f: f };
+    }
+    if (kind === 'hour') {
+      var fd = Math.floor(m / 1440), rem = m - fd * 1440, fm = r.firstHours * 60;
+      if (fd) lines.push(['Trọn ngày × ' + fd, fd * r.day]);
+      if (!fd || rem > g) {
+        var ex = rem <= fm + g ? 0 : Math.ceil((rem - fm - g) / 60), p = r.first + ex * r.next;
+        if (p >= r.day) lines.push(['Theo giờ (tính trần giá ngày)', r.day]);
+        else { lines.push([r.firstHours + ' giờ đầu', r.first]); if (ex) lines.push(['Thêm ' + ex + ' giờ', ex * r.next]); }
+      }
+      due = tin + r.firstHours * H;
+    } else {
+      var night = kind === 'night', base = dayOf(tin); nights = night ? 1 : Math.max(1, nights || 1);
+      if (hourOf(tin) < 6) base = addDay(base, -1);
+      var start = at(base, night ? r.nightIn : r.dayIn), first = at(addDay(base, 1), night ? r.nightOut : r.dayOut);
+      due = at(addDay(base, nights), night ? r.nightOut : r.dayOut);
+      var l = late((tout - first) / MIN), n = 1 + (l && !night ? l.d : 0); units = n + (night && l ? l.d : 0);
+      lines.push([night ? 'Qua đêm' : 'Theo ngày × ' + n, night ? r.night : n * r.day]);
+      var e = (start - tin) / MIN;
+      if (e > g) { var eh = Math.ceil((e - g) / 60); lines.push(['Nhận sớm ' + eh + ' giờ', Math.min(eh * r.late, r.day)]); }
+      if (l && night && l.d) lines.push(['Ở thêm ngày × ' + l.d, l.d * r.day]);
+      if (l && l.h) lines.push(['Trả trễ ' + l.h + ' giờ', l.f]);
+    }
+    var xg = Math.max(0, (guests || 1) - (r.cap || 2));
+    if (xg && r.xg) lines.push(['Phụ thu ' + xg + ' khách', xg * r.xg * units]);
+    return { total: sum(lines, function (x) { return x[1]; }), lines: lines, due: due };
+  }
+  // Dự kiến khi khách ở đúng hạn
+  function quote(r, kind, tin, guests, nights) { var d = calc(r, kind, tin, tin, guests, nights).due; return calc(r, kind, tin, d, guests, nights); }
+
+  function bill(s, now) {
+    var c = s.kind === 'retail' ? { total: 0, lines: [] } : calc(s.rate, s.kind, s.in, s.out || now, s.guests.length, s.nights);
+    var bar = sum(s.items, function (x) { return x.price * x.qty; }), comp = sum(s.missing, function (x) { return x.price * x.qty; });
+    var fee = sum(s.fees, function (x) { return x.amount; }), sub = c.total + bar + comp + fee, disc = Math.min(s.discount || 0, sub), paid = sum(s.paid, function (x) { return x.amount; });
+    return { room: c.total, lines: c.lines, due: c.due, bar: bar, comp: comp, fee: fee, discount: disc, total: sub - disc, paid: paid, left: sub - disc - paid };
+  }
+
+  /* ---------- kho dữ liệu trong bộ nhớ, bên ngoài tự nạp / lưu ---------- */
+  function MemDB(load) {
+    var t = {}, dirty = {};
+    function tb(n) { if (!t[n]) { t[n] = {}; (load(n) || []).forEach(function (r) { t[n][r.id] = r; }); } return t[n]; }
+    return {
+      dirty: dirty,
+      all: function (n, f) { var o = tb(n), a = Object.keys(o).map(function (k) { return o[k]; }); return f ? a.filter(f) : a; },
+      get: function (n, id) { return Object.prototype.hasOwnProperty.call(tb(n), id) ? tb(n)[id] : null; },
+      put: function (n, r) { tb(n)[r.id] = r; (dirty[n] = dirty[n] || {})[r.id] = r; return r; },
+      del: function (n, id) { delete tb(n)[id]; (dirty[n] = dirty[n] || {})[id] = null; }
+    };
+  }
+
+  /* ---------- cấu hình mẫu cho chi nhánh mới ---------- */
+  function defaults(db, env, b, floors, per) {
+    var T = [['Đơn', 70000, 20000, 180000, 280000, 2], ['Đôi', 90000, 25000, 220000, 350000, 2], ['VIP', 130000, 40000, 320000, 500000, 2]].map(function (x) {
+      return db.put('types', { id: env.uid(), branch: b.id, name: x[0], firstHours: 1, first: x[1], next: x[2], night: x[3], nightIn: '21:00', nightOut: '11:00', day: x[4], dayIn: '14:00', dayOut: '12:00', late: x[2], grace: 10, cap: x[5], xg: 50000, active: true });
+    });
+    for (var f = 1; f <= floors; f++) for (var i = 1; i <= per; i++)
+      db.put('rooms', { id: env.uid(), branch: b.id, no: f + (i < 10 ? '0' : '') + i, floor: f, type: T[i === per ? 2 : i % 3 === 0 ? 0 : 1].id, state: 'ready', note: '', active: true });
+    [['Nước suối', 10000, 4000, 40, 'bottle', '#5AA9F8'], ['Nước ngọt cola', 15000, 8000, 30, 'bottle', '#5B2A1E'], ['Tăng lực dâu', 15000, 9000, 24, 'bottle', '#E5352B'], ['Trà chanh', 12000, 7000, 24, 'bottle', '#D9A017'], ['Soda chanh', 15000, 8000, 20, 'bottle', '#34A853'], ['Nước cam', 15000, 8000, 20, 'bottle', '#FF8A1F'], ['Bia lon', 20000, 13000, 48, 'can', '#1F8F4D'], ['Mì ly', 15000, 9000, 20, 'cup', '#E5352B'], ['Snack', 12000, 7000, 20, 'bag', '#FBBC04'], ['Khăn lạnh', 3000, 1000, 60, 'towel', '#5AA9F8']].forEach(function (x) {
+      db.put('products', { id: env.uid(), branch: b.id, name: x[0], price: x[1], cost: x[2], stock: x[3], min: 6, icon: x[4], color: x[5], active: true });
+    });
+    [['Khăn tắm', 2, 100000, 'towel'], ['Áo choàng + dép', 1, 250000, 'robe'], ['Ấm siêu tốc + ly', 1, 200000, 'kettle'], ['Máy sấy tóc', 1, 200000, 'dryer'], ['ĐK máy lạnh', 1, 150000, 'remote'], ['ĐK tivi', 1, 150000, 'remote'], ['Chìa / thẻ phòng', 1, 50000, 'key'], ['Ga, gối, mền', 1, 300000, 'bed']].forEach(function (x) {
+      db.put('assets', { id: env.uid(), branch: b.id, name: x[0], qty: x[1], price: x[2], icon: x[3], active: true });
+    });
+  }
+
+  /* ---------- xử lý yêu cầu ---------- */
+  function run(db, env, req) {
+    var a = str(req.a, 40), p = req.p || {}, now = env.now(), today = dayOf(now), me = null;
+    function log(b, act, txt) { db.put('logs', { id: env.uid(), branch: b || '', day: today, at: now, user: me ? me.name : '—', act: act, text: str(txt, 400) }); }
+    function need(role) { if (ROLE[me.role] < ROLE[role]) fail('Tài khoản của bạn không có quyền làm việc này'); }
+    function can(b) { return me.role === 'owner' || (me.branches || []).indexOf(b) >= 0; }
+    function br(id) { var b = db.get('branches', id); if (!b || !can(id)) fail('Không có quyền ở chi nhánh này'); return b; }
+    function rec(t, id, what) { var r = db.get(t, id); if (!r) fail('Không tìm thấy ' + what); br(r.branch); return r; }
+    function inB(b) { return function (r) { return r.branch === b; }; }
+    function myBranches() { return db.all('branches', function (b) { return b.active !== false && can(b.id); }).sort(function (x, y) { return x.at - y.at; }); }
+    function openStay(id) { var s = rec('stays', id, 'lượt khách'); if (s.status !== 'open') fail('Phòng này đã trả rồi'); return s; }
+    function curShift(b) { return db.all('shifts', function (s) { return s.branch === b && s.status === 'open'; })[0]; }
+    function mustShift(b) { return curShift(b) || fail('Chưa mở ca. Vào "Ca & quỹ" bấm Mở ca trước khi thu/chi tiền'); }
+    function moneyIO(b, dir, amount, method, cat, note, stay) {
+      if (!amount) return; var sh = mustShift(b);
+      if (['cash', 'transfer', 'card'].indexOf(method) < 0) fail('Chọn hình thức thanh toán');
+      if (dir < 0 && method === 'cash' && amount > drawer(sh)) fail('Két chỉ còn ' + money(drawer(sh)) + ', không đủ để chi');
+      return db.put('cash', { id: env.uid(), branch: b, shift: sh.id, day: today, at: now, dir: dir, amount: amount, method: method, cat: cat, note: str(note), by: me.name, stay: stay || '' });
+    }
+    function drawer(sh) { return sh.openCash + sum(db.all('cash', function (c) { return c.shift === sh.id && c.method === 'cash'; }), function (c) { return c.dir * c.amount; }); }
+    function code(b, pre) { var n = db.all('stays', function (s) { return s.branch === b.id && s.day === today && s.code; }).length + 1; return pre + b.code + today.slice(2).replace(/-/g, '') + '-' + (n < 10 ? '0' : '') + n; }
+    function guestsOf(v) {
+      var g = (Array.isArray(v) ? v : []).slice(0, 20).map(function (x) { return { name: str(x.name, 80), idno: str(x.idno, 30), dob: str(x.dob, 12), addr: str(x.addr, 160), nat: str(x.nat, 40) || 'Việt Nam' }; }).filter(function (x) { return x.name; });
+      if (!g.length) fail('Nhập tên khách'); return g;
+    }
+    function moveStock(pr, q, kind, note) {
+      if (pr.stock + q < 0) fail(pr.name + ' chỉ còn ' + pr.stock + ' trong kho');
+      pr.stock += q; db.put('products', pr);
+      db.put('stock', { id: env.uid(), branch: pr.branch, pid: pr.id, name: pr.name, qty: q, left: pr.stock, day: today, at: now, by: me.name, kind: kind, note: str(note) });
+    }
+    function clash(room, from, to, skip) {
+      return db.all('bookings', function (k) { return k.room === room && k.status === 'booked' && k.id !== skip && k.from < to && k.to > from; })[0];
+    }
+    function closeStay(s, b, kind) { s.total = b.total; s.sumRoom = b.room; s.sumBar = b.bar; s.sumComp = b.comp; s.sumFee = b.fee; s.lines = b.lines; s.status = 'closed'; s.open = false; s.day = today; s.outBy = me.name; }
+    function pays(v) { return ['cash', 'transfer', 'card'].map(function (m) { return { method: m, amount: num((v || {})[m], 0, 'Tiền thu') }; }).filter(function (x) { return x.amount; }); }
+    function blankStay(b, kind) { return { id: env.uid(), branch: b.id, room: '', roomNo: '', type: '', kind: kind, in: now, out: null, nights: 1, guests: [], phone: '', note: '', rate: null, items: [], missing: [], fees: [], paid: [], discount: 0, status: 'open', open: true, day: today, by: me.name }; }
+
+    /* chưa đăng nhập */
+    var hasUser = function () { return db.all('users').length > 0; };
+    if (a === 'status') return { ready: hasUser(), code: !!env.setupCode };
+    if (a === 'setup') {
+      if (hasUser()) fail('Hệ thống đã được thiết lập');
+      if (env.setupCode && str(p.code) !== env.setupCode) fail('Mã thiết lập không đúng');
+      var pw0 = String(p.pw || ''); if (pw0.length < 6) fail('Mật khẩu tối thiểu 6 ký tự'); if (!str(p.login) || !str(p.name) || !str(p.branch)) fail('Điền đủ thông tin');
+      var salt0 = env.uid() + env.uid();
+      me = db.put('users', { id: env.uid(), login: str(p.login, 40).toLowerCase(), name: str(p.name, 60), role: 'owner', branches: [], salt: salt0, hash: env.hash(pw0, salt0), active: true, fails: 0, lock: 0 });
+      var b0 = db.put('branches', { id: env.uid(), name: str(p.branch, 80), code: 'A', address: str(p.address), phone: str(p.phone, 30), bank: '', acc: '', accName: '', active: true, at: now });
+      defaults(db, env, b0, Math.min(20, num(p.floors, 1, 'Số tầng')), Math.min(30, num(p.per, 1, 'Số phòng mỗi tầng')));
+      log(b0.id, 'Thiết lập', 'Tạo hệ thống và chi nhánh đầu tiên'); return newSession();
+    }
+    if (a === 'login') {
+      var lg = str(p.login, 40).toLowerCase(), u = db.all('users', function (x) { return x.login === lg && x.active; })[0];
+      if (!u) fail('Sai tên đăng nhập hoặc mật khẩu');
+      if (u.lock > now) fail('Nhập sai nhiều lần. Thử lại sau ' + Math.ceil((u.lock - now) / MIN) + ' phút');
+      if (env.hash(String(p.pw || ''), u.salt) !== u.hash) {
+        u.fails = (u.fails || 0) + 1; if (u.fails >= 5) { u.lock = now + 10 * MIN; u.fails = 0; } db.put('users', u);
+        return { error: 'Sai tên đăng nhập hoặc mật khẩu' };
+      }
+      if (u.fails) { u.fails = 0; db.put('users', u); }
+      me = u; db.all('sessions', function (s) { return s.exp < now; }).forEach(function (s) { db.del('sessions', s.id); });
+      return newSession();
+    }
+    function newSession() { var t = env.uid() + env.uid() + env.uid(); db.put('sessions', { id: env.sha(t), user: me.id, exp: now + 30 * D }); return { token: t }; }
+
+    var ss = req.t ? db.get('sessions', env.sha(String(req.t))) : null;
+    me = ss && ss.exp > now ? db.get('users', ss.user) : null;
+    if (!me || !me.active) return { error: 'Phiên đăng nhập đã hết, mời đăng nhập lại', auth: true };
+    if (a === 'logout') { db.del('sessions', ss.id); return { ok: true }; }
+
+    var out = {}, B; // B: chi nhánh đang thao tác, để trả lại trạng thái mới
+    var ACT = {
+      sync: function () { },
+      passwd: function () {
+        if (env.hash(String(p.old || ''), me.salt) !== me.hash) fail('Mật khẩu cũ không đúng');
+        if (String(p.pw || '').length < 6) fail('Mật khẩu tối thiểu 6 ký tự');
+        me.salt = env.uid() + env.uid(); me.hash = env.hash(String(p.pw), me.salt); db.put('users', me);
+        db.all('sessions', function (s) { return s.user === me.id && s.id !== ss.id; }).forEach(function (s) { db.del('sessions', s.id); });
+      },
+
+      /* --- phòng & khách --- */
+      checkin: function () {
+        need('desk'); var r = rec('rooms', p.room, 'phòng'), b = br(r.branch); B = b.id;
+        if (!r.active) fail('Phòng đã ngưng dùng');
+        if (db.all('stays', function (s) { return s.room === r.id && s.status === 'open'; }).length) fail('Phòng ' + r.no + ' đang có khách');
+        if (r.state !== 'ready') fail('Phòng ' + r.no + (r.state === 'fix' ? ' đang bảo trì' : ' chưa dọn xong'));
+        var kind = p.kind; if (['hour', 'night', 'day'].indexOf(kind) < 0) fail('Chọn kiểu thuê');
+        var t = db.get('types', r.type), s = blankStay(b, kind), k = null;
+        s.room = r.id; s.roomNo = r.no; s.type = t.name; s.rate = JSON.parse(JSON.stringify(t)); s.nights = kind === 'day' ? Math.min(90, Math.max(1, num(p.nights))) : 1;
+        s.guests = guestsOf(p.guests); s.phone = str(p.phone, 30); s.note = str(p.note, 300);
+        if (p.booking) { k = rec('bookings', p.booking, 'đặt phòng'); if (k.status !== 'booked') fail('Đặt phòng này đã xử lý'); }
+        var c = clash(r.id, now, quote(s.rate, kind, now, 1, s.nights).due, k && k.id);
+        if (c) fail('Phòng ' + r.no + ' đã có ' + c.name + ' đặt trong khoảng này, hãy chọn phòng khác');
+        if (k) { k.status = 'in'; k.open = false; k.stay = s.id; db.put('bookings', k); if (k.deposit) s.paid.push({ at: k.at, amount: k.deposit, method: k.method, by: k.by, note: 'Cọc đặt phòng' }); }
+        pays(p.pay).forEach(function (x) { moneyIO(b.id, 1, x.amount, x.method, 'Tiền phòng', 'Thu trước phòng ' + r.no, s.id); s.paid.push({ at: now, amount: x.amount, method: x.method, by: me.name }); });
+        db.put('stays', s); out.stay = s.id; log(b.id, 'Nhận phòng', r.no + ' · ' + s.guests[0].name + ' · ' + KIND[kind]);
+      },
+      guests: function () { need('desk'); var s = openStay(p.stay); B = s.branch; s.guests = guestsOf(p.guests); s.phone = str(p.phone, 30); s.note = str(p.note, 300); db.put('stays', s); log(B, 'Sửa khách', s.roomNo + ' · ' + s.guests.length + ' khách'); },
+      kind: function () {
+        need('manager'); var s = openStay(p.stay); B = s.branch; if (['hour', 'night', 'day'].indexOf(p.kind) < 0) fail('Chọn kiểu thuê');
+        log(B, 'Đổi kiểu thuê', s.roomNo + ': ' + KIND[s.kind] + ' → ' + KIND[p.kind]); s.kind = p.kind; s.nights = p.kind === 'day' ? Math.max(1, Math.min(90, num(p.nights))) : 1; db.put('stays', s);
+      },
+      move: function () {
+        need('desk'); var s = openStay(p.stay), r = rec('rooms', p.room, 'phòng'); B = s.branch; if (r.branch !== B) fail('Phòng khác chi nhánh');
+        if (!r.active || r.state !== 'ready' || db.all('stays', function (x) { return x.room === r.id && x.status === 'open'; }).length) fail('Phòng ' + r.no + ' chưa sẵn sàng');
+        var c = clash(r.id, now, Math.max(now + H, bill(s, now).due)); if (c) fail('Phòng ' + r.no + ' đã có người đặt');
+        var o = db.get('rooms', s.room), t = db.get('types', r.type); log(B, 'Đổi phòng', s.roomNo + ' → ' + r.no);
+        if (o) { o.state = 'dirty'; db.put('rooms', o); }
+        if (!s.rate || s.rate.id !== t.id) s.rate = JSON.parse(JSON.stringify(t));
+        s.room = r.id; s.roomNo = r.no; s.type = t.name; db.put('stays', s);
+      },
+      item: function () {
+        need('desk'); var s = openStay(p.stay), pr = rec('products', p.pid, 'sản phẩm'), q = num(p.q); B = s.branch; if (pr.branch !== B || !q || Math.abs(q) > 100) fail('Số lượng không hợp lệ');
+        var it = s.items.filter(function (x) { return x.pid === pr.id && (q < 0 || x.price === pr.price); })[0];
+        if (q < 0 && (!it || it.qty < -q)) fail('Không có món này trong hoá đơn');
+        moveStock(pr, -q, q > 0 ? 'Bán phòng' : 'Trả lại', 'Phòng ' + s.roomNo);
+        if (it) it.qty += q; else s.items.push({ pid: pr.id, name: pr.name, price: pr.price, cost: pr.cost, qty: q });
+        s.items = s.items.filter(function (x) { return x.qty > 0; }); db.put('stays', s); log(B, q > 0 ? 'Minibar' : 'Bớt minibar', s.roomNo + ' · ' + pr.name + ' × ' + Math.abs(q));
+      },
+      fee: function () {
+        need('desk'); var s = openStay(p.stay); B = s.branch; var n = str(p.name, 60), m = num(p.amount, 1, 'Số tiền'); if (!n) fail('Nhập tên phụ thu');
+        s.fees.push({ name: n, amount: m, by: me.name }); db.put('stays', s); log(B, 'Phụ thu', s.roomNo + ' · ' + n + ' ' + money(m));
+      },
+      discount: function () {
+        need('manager'); var s = openStay(p.stay); B = s.branch; s.discount = num(p.amount, 0, 'Giảm giá'); s.discNote = str(p.note, 120); if (s.discount && !s.discNote) fail('Nhập lý do giảm giá');
+        db.put('stays', s); log(B, 'Giảm giá', s.roomNo + ' · ' + money(s.discount) + ' · ' + s.discNote);
+      },
+      pay: function () {
+        need('desk'); var s = openStay(p.stay), x = pays(p.pay); B = s.branch; if (!x.length) fail('Nhập số tiền');
+        x.forEach(function (y) { moneyIO(B, 1, y.amount, y.method, 'Tiền phòng', 'Thu trước phòng ' + s.roomNo, s.id); s.paid.push({ at: now, amount: y.amount, method: y.method, by: me.name }); }); db.put('stays', s); log(B, 'Thu trước', s.roomNo + ' · ' + money(sum(x, function (y) { return y.amount; })));
+      },
+      checkout: function () {
+        need('desk'); var s = openStay(p.stay), b = br(s.branch); B = b.id;
+        s.missing = (Array.isArray(p.missing) ? p.missing : []).map(function (m) { var as = db.get('assets', m.id), q = num(m.q, 0); if (!as || as.branch !== B || q > as.qty) fail('Đồ kiểm phòng không hợp lệ'); return { name: as.name, price: as.price, qty: q }; }).filter(function (m) { return m.qty; });
+        var c = bill(s, now); if (num(p.expect) !== c.left) return { error: 'Tiền phòng vừa đổi thành ' + money(c.left) + '. Kiểm tra lại rồi bấm thu', reprice: true };
+        var x = pays(p.pay), got = sum(x, function (y) { return y.amount; });
+        if (c.left > 0 && got !== c.left) fail('Cần thu đúng ' + money(c.left));
+        if (c.left <= 0 && got) fail('Khách đã trả đủ, không cần thu thêm');
+        x.forEach(function (y) { moneyIO(B, 1, y.amount, y.method, 'Tiền phòng', 'Trả phòng ' + s.roomNo, s.id); s.paid.push({ at: now, amount: y.amount, method: y.method, by: me.name }); });
+        if (c.left < 0) { var rm = p.refund || 'cash'; moneyIO(B, -1, -c.left, rm, 'Hoàn tiền khách', 'Phòng ' + s.roomNo, s.id); s.paid.push({ at: now, amount: c.left, method: rm, by: me.name, note: 'Hoàn khách' }); }
+        s.code = code(b, 'HD'); s.out = now; closeStay(s, bill(s, now)); db.put('stays', s);
+        var r = db.get('rooms', s.room); if (r) { r.state = 'dirty'; db.put('rooms', r); }
+        out.invoice = s; log(B, 'Trả phòng', s.roomNo + ' · ' + s.code + ' · ' + money(s.total));
+      },
+      voidStay: function () {
+        need('desk'); var s = openStay(p.stay); B = s.branch;
+        if (ROLE[me.role] < 2 && (now - s.in > 5 * MIN || s.items.length)) fail('Quá 5 phút hoặc đã có minibar: cần quản lý huỷ');
+        if (!str(p.note)) fail('Nhập lý do huỷ');
+        s.items.forEach(function (it) { var pr = db.get('products', it.pid); if (pr) moveStock(pr, it.qty, 'Trả lại', 'Huỷ lượt phòng ' + s.roomNo); });
+        ['cash', 'transfer', 'card'].forEach(function (m) { var v = sum(s.paid.filter(function (x) { return x.method === m; }), function (x) { return x.amount; }); if (v > 0) moneyIO(B, -1, v, m, 'Hoàn tiền khách', 'Huỷ lượt phòng ' + s.roomNo, s.id); });
+        s.status = 'void'; s.open = false; s.out = now; s.day = today; s.voidNote = str(p.note); db.put('stays', s); log(B, 'HUỶ LƯỢT', s.roomNo + ' · ' + s.guests[0].name + ' · ' + s.voidNote);
+      },
+      sell: function () {
+        need('desk'); var b = br(p.branch); B = b.id; var s = blankStay(b, 'retail');
+        (Array.isArray(p.items) ? p.items : []).forEach(function (i) { var pr = rec('products', i.pid, 'sản phẩm'), q = num(i.q, 1, 'Số lượng'); if (pr.branch !== B) fail('Sai chi nhánh'); moveStock(pr, -q, 'Bán lẻ', ''); s.items.push({ pid: pr.id, name: pr.name, price: pr.price, cost: pr.cost, qty: q }); });
+        if (!s.items.length) fail('Chưa chọn món'); var c = bill(s, now), x = pays(p.pay); if (sum(x, function (y) { return y.amount; }) !== c.total) fail('Cần thu đúng ' + money(c.total));
+        x.forEach(function (y) { moneyIO(B, 1, y.amount, y.method, 'Bán lẻ', '', s.id); s.paid.push({ at: now, amount: y.amount, method: y.method, by: me.name }); });
+        s.code = code(b, 'BL'); s.out = now; closeStay(s, c); db.put('stays', s); out.invoice = s; log(B, 'Bán lẻ', s.code + ' · ' + money(s.total));
+      },
+      roomState: function () {
+        var r = rec('rooms', p.room, 'phòng'), st = p.state; B = r.branch; if (['ready', 'dirty', 'fix'].indexOf(st) < 0) fail('Trạng thái không hợp lệ');
+        if (db.all('stays', function (s) { return s.room === r.id && s.status === 'open'; }).length) fail('Phòng đang có khách');
+        if (st === 'fix' && !str(p.note)) fail('Ghi rõ hư hỏng gì');
+        log(B, 'Phòng ' + r.no, { ready: r.state === 'fix' ? 'Sửa xong, sẵn sàng' : 'Dọn xong', dirty: 'Cần dọn', fix: 'Bảo trì: ' + str(p.note) }[st]); r.state = st; r.note = st === 'fix' ? str(p.note) : ''; db.put('rooms', r);
+      },
+
+      /* --- đặt phòng --- */
+      book: function () {
+        need('desk'); var r = rec('rooms', p.room, 'phòng'), b = br(r.branch); B = b.id; var t = db.get('types', r.type), f = Number(p.from), kind = p.kind;
+        if (!r.active) fail('Phòng đã ngưng dùng'); if (!f || f < now - 30 * MIN || f > now + 366 * D) fail('Giờ đến không hợp lệ'); if (['hour', 'night', 'day'].indexOf(kind) < 0) fail('Chọn kiểu thuê'); if (!str(p.name)) fail('Nhập tên khách');
+        var n = kind === 'day' ? Math.min(90, Math.max(1, num(p.nights))) : 1, to = quote(t, kind, f, 1, n).due, c = clash(r.id, f, to);
+        if (c) fail('Phòng ' + r.no + ' đã có ' + c.name + ' đặt trùng giờ');
+        var s = db.all('stays', function (x) { return x.room === r.id && x.status === 'open'; })[0]; if (s && Math.max(now, bill(s, now).due) > f) fail('Phòng ' + r.no + ' đang có khách ở tới sau giờ này');
+        var x = pays(p.pay); if (x.length > 1) fail('Cọc chỉ thu một hình thức');
+        var k = { id: env.uid(), branch: B, room: r.id, roomNo: r.no, from: f, to: to, kind: kind, nights: n, name: str(p.name, 80), phone: str(p.phone, 30), source: str(p.source, 40), note: str(p.note, 300), deposit: x[0] ? x[0].amount : 0, method: x[0] ? x[0].method : '', status: 'booked', open: true, day: today, at: now, by: me.name };
+        if (x[0]) moneyIO(B, 1, x[0].amount, x[0].method, 'Cọc đặt phòng', r.no + ' · ' + k.name, k.id);
+        db.put('bookings', k); log(B, 'Đặt phòng', r.no + ' · ' + k.name + (k.deposit ? ' · cọc ' + money(k.deposit) : ''));
+      },
+      bookEnd: function () {
+        need('desk'); var k = rec('bookings', p.id, 'đặt phòng'), b = br(k.branch); B = b.id; if (k.status !== 'booked') fail('Đặt phòng này đã xử lý');
+        if (k.deposit && p.refund) moneyIO(B, -1, k.deposit, k.method, 'Hoàn cọc', k.roomNo + ' · ' + k.name, k.id);
+        if (k.deposit && !p.refund) { var s = blankStay(b, 'retail'); s.fees = [{ name: 'Cọc không hoàn · ' + k.name, amount: k.deposit }]; s.paid = [{ at: k.at, amount: k.deposit, method: k.method, by: k.by }]; s.code = code(b, 'CO'); s.out = now; closeStay(s, bill(s, now)); db.put('stays', s); }
+        k.status = p.noshow ? 'noshow' : 'cancel'; k.open = false; db.put('bookings', k); log(B, p.noshow ? 'Khách không đến' : 'Huỷ đặt phòng', k.roomNo + ' · ' + k.name + (k.deposit ? (p.refund ? ' · hoàn cọc' : ' · giữ cọc') : ''));
+      },
+
+      /* --- ca & quỹ --- */
+      shiftOpen: function () {
+        need('desk'); var b = br(p.branch); B = b.id; if (curShift(B)) fail('Chi nhánh đang có ca mở'); var last = lastShift(B), c = num(p.cash, 0, 'Tiền đầu ca');
+        db.put('shifts', { id: env.uid(), branch: B, user: me.name, uid: me.id, openAt: now, openCash: c, status: 'open', open: true, day: today, note: last && last.left !== c ? 'Đầu ca lệch ' + money(c - last.left) + ' so với ca trước để lại' : '' }); log(B, 'Mở ca', 'Tiền đầu ca ' + money(c) + (last && last.left !== c ? ' (ca trước để lại ' + money(last.left) + ')' : ''));
+      },
+      shiftClose: function () {
+        need('desk'); var b = br(p.branch); B = b.id; var s = mustShift(B), cnt = num(p.count, 0, 'Tiền đếm được'), up = num(p.handover, 0, 'Tiền nộp chủ'); if (up > cnt) fail('Tiền nộp lớn hơn tiền trong két');
+        s.expect = drawer(s); s.count = cnt; s.diff = cnt - s.expect; if (s.diff && !str(p.note)) fail('Két lệch ' + money(s.diff) + ', nhập lý do'); s.handover = up; s.left = cnt - up; s.closeAt = now; s.closeBy = me.name; s.closeNote = str(p.note, 300); s.status = 'closed'; s.open = false; s.day = today;
+        s.sum = shiftSum(s); db.put('shifts', s); out.shift = s; log(B, 'Chốt ca', 'Đếm ' + money(cnt) + ' · lệch ' + money(s.diff) + ' · nộp ' + money(up));
+      },
+      cash: function () {
+        need('desk'); var b = br(p.branch); B = b.id; var d = p.dir < 0 ? -1 : 1, m = num(p.amount, 1, 'Số tiền'), cat = str(p.cat, 40) || 'Khác'; if (!str(p.note)) fail('Nhập nội dung');
+        var row = moneyIO(B, d, m, p.method, cat, p.note); row.manual = true; log(B, d < 0 ? 'Phiếu chi' : 'Phiếu thu', cat + ' · ' + money(m) + ' · ' + str(p.note));
+      },
+
+      /* --- kho --- */
+      stock: function () {
+        var pr = rec('products', p.pid, 'sản phẩm'); B = pr.branch;
+        if (p.mode === 'in') { need('desk'); var q = num(p.q, 1, 'Số lượng'), cost = num(p.cost, 0, 'Tiền nhập'); if (cost && p.paid) { moneyIO(B, -1, cost, p.method || 'cash', 'Nhập hàng', pr.name + ' × ' + q); } if (cost) pr.cost = Math.round(cost / q); moveStock(pr, q, 'Nhập kho', p.note); log(B, 'Nhập kho', pr.name + ' × ' + q); }
+        else { need('manager'); var n = num(p.q, 0, 'Tồn thực tế'), df = n - pr.stock; if (!str(p.note)) fail('Nhập lý do điều chỉnh'); if (df) { moveStock(pr, df, 'Kiểm kho', p.note); log(B, 'Kiểm kho', pr.name + ' lệch ' + df + ' · ' + str(p.note)); } }
+      },
+      stockLog: function () { need('manager'); B = br(p.branch).id; out.rows = db.all('stock', inB(B)).sort(function (x, y) { return y.at - x.at; }).slice(0, 200); },
+
+      /* --- báo cáo --- */
+      report: function () { need('manager'); out.report = report(p); },
+      invoice: function () { need('desk'); out.invoice = rec('stays', p.id, 'hoá đơn'); },
+      logs: function () { need('manager'); br(p.branch); var d = str(p.day, 10) || today; out.rows = db.all('logs', function (l) { return l.branch === p.branch && l.day === d; }).sort(function (x, y) { return y.at - x.at; }).slice(0, 500); },
+      guestbook: function () {
+        need('desk'); br(p.branch); var f = str(p.from, 10) || today, t = str(p.to, 10) || today, rows = [];
+        db.all('stays', function (s) { return s.branch === p.branch && s.kind !== 'retail' && s.status !== 'void' && dayOf(s.in) <= t && dayOf(s.out || now) >= f; }).sort(function (x, y) { return y.in - x.in; }).forEach(function (s) { s.guests.forEach(function (g) { rows.push({ name: g.name, idno: g.idno, dob: g.dob, addr: g.addr, nat: g.nat, room: s.roomNo, in: s.in, out: s.out, phone: s.phone }); }); }); out.rows = rows.slice(0, 2000);
+      },
+      backup: function () { need('owner'); out.backup = {}; TABLES.forEach(function (t) { if (t !== 'sessions') out.backup[t] = db.all(t).map(function (r) { if (t !== 'users') return r; var c = Object.assign({}, r); delete c.hash; delete c.salt; return c; }); }); },
+
+      /* --- cài đặt --- */
+      saveBranch: function () {
+        need('owner'); var x = p.row || {}, b = x.id ? db.get('branches', x.id) : null, isNew = !b; if (x.id && !b) fail('Không tìm thấy chi nhánh'); if (!str(x.name)) fail('Nhập tên chi nhánh');
+        if (isNew) b = { id: env.uid(), at: now, active: true, code: String.fromCharCode(65 + db.all('branches').length % 26) + (db.all('branches').length > 25 ? 2 : '') };
+        if (!isNew && x.active === false) { if (db.all('stays', function (s) { return s.branch === b.id && s.status === 'open'; }).length || curShift(b.id)) fail('Còn khách hoặc ca đang mở, chưa thể đóng chi nhánh'); if (myBranches().length < 2) fail('Cần giữ ít nhất một chi nhánh'); b.active = false; }
+        ['name', 'address', 'phone', 'bank', 'acc', 'accName'].forEach(function (k) { b[k] = str(x[k]); }); db.put('branches', b);
+        if (isNew) {
+          var src = x.copy && db.get('branches', x.copy);
+          if (src) { var map = {}; ['types', 'rooms', 'products', 'assets'].forEach(function (t) { db.all(t, function (r) { return r.branch === src.id && r.active; }).forEach(function (r) { var c = Object.assign({}, r, { id: env.uid(), branch: b.id }); map[r.id] = c.id; if (t === 'rooms') { c.type = map[r.type]; c.state = 'ready'; c.note = ''; } if (t === 'products') c.stock = 0; db.put(t, c); }); }); }
+          else defaults(db, env, b, Math.min(20, num(x.floors, 1, 'Số tầng')), Math.min(30, num(x.per, 1, 'Số phòng')));
+        }
+        B = b.active === false ? null : b.id; log(b.id, 'Cài đặt', (isNew ? 'Thêm' : 'Sửa') + ' chi nhánh ' + b.name);
+      },
+      save: function () { // types | rooms | products | assets
+        need('manager'); var t = p.table, x = p.row || {}; if (['types', 'rooms', 'products', 'assets'].indexOf(t) < 0) fail('Bảng không hợp lệ');
+        var r = x.id ? rec(t, x.id, 'dữ liệu') : { id: env.uid(), branch: br(p.branch).id, active: true }; B = r.branch;
+        if (t === 'types') { r.name = str(x.name, 30); ['first', 'next', 'night', 'day', 'late', 'xg', 'grace'].forEach(function (k) { r[k] = num(x[k], 0, 'Giá'); }); r.firstHours = Math.min(12, num(x.firstHours, 1, 'Số giờ đầu')); r.cap = num(x.cap, 1, 'Số khách'); r.nightIn = hm(x.nightIn, '21:00'); r.nightOut = hm(x.nightOut, '11:00'); r.dayIn = hm(x.dayIn, '14:00'); r.dayOut = hm(x.dayOut, '12:00'); if (!r.day) fail('Nhập giá ngày'); }
+        if (t === 'rooms') { r.no = str(x.no, 12); r.floor = num(x.floor, 0, 'Tầng'); var ty = db.get('types', x.type); if (!ty || ty.branch !== B) fail('Chọn loại phòng'); r.type = ty.id; r.state = r.state || 'ready'; r.note = r.note || ''; if (!r.no) fail('Nhập số phòng'); if (db.all('rooms', function (o) { return o.branch === B && o.active && o.no === r.no && o.id !== r.id; }).length) fail('Số phòng đã có'); }
+        if (t === 'products') { r.name = str(x.name, 60); r.price = num(x.price, 0, 'Giá bán'); r.cost = num(x.cost, 0, 'Giá vốn'); r.min = num(x.min, 0); r.icon = str(x.icon, 12) || 'bottle'; r.color = /^#[0-9a-f]{6}$/i.test(x.color) ? x.color : '#5AA9F8'; if (r.stock == null) r.stock = num(x.stock, 0, 'Tồn'); }
+        if (t === 'assets') { r.name = str(x.name, 60); r.qty = num(x.qty, 1, 'Số lượng'); r.price = num(x.price, 0, 'Tiền đền'); r.icon = str(x.icon, 12) || 'key'; }
+        if (t !== 'rooms' && !r.name) fail('Nhập tên');
+        if (x.active === false) { if (t === 'rooms' && (db.all('stays', function (s) { return s.room === r.id && s.status === 'open'; }).length || db.all('bookings', function (k) { return k.room === r.id && k.status === 'booked'; }).length)) fail('Phòng đang có khách hoặc có đặt trước'); if (t === 'types' && db.all('rooms', function (o) { return o.type === r.id && o.active; }).length) fail('Còn phòng đang dùng loại này'); r.active = false; }
+        db.put(t, r); log(B, 'Cài đặt', { types: 'Bảng giá ', rooms: 'Phòng ', products: 'Sản phẩm ', assets: 'Đồ phòng ' }[t] + (r.name || r.no) + (r.active ? '' : ' (xoá)'));
+      },
+      saveUser: function () {
+        need('owner'); var x = p.row || {}, u = x.id ? db.get('users', x.id) : null; if (x.id && !u) fail('Không tìm thấy tài khoản'); var lg = str(x.login, 40).toLowerCase();
+        if (!lg || !str(x.name)) fail('Nhập tên và tên đăng nhập'); if (!(x.role in ROLE)) fail('Chọn vai trò'); if (db.all('users', function (o) { return o.login === lg && (!u || o.id !== u.id); }).length) fail('Tên đăng nhập đã có');
+        if (!u) { if (!x.pw) fail('Đặt mật khẩu'); u = { id: env.uid(), active: true, fails: 0, lock: 0 }; }
+        if (u.id === me.id && (x.role !== 'owner' || x.active === false)) fail('Không thể tự hạ quyền hoặc khoá chính mình');
+        u.login = lg; u.name = str(x.name, 60); u.role = x.role; u.branches = (x.branches || []).filter(function (i) { return db.get('branches', i); }); u.active = x.active !== false; if (u.role !== 'owner' && u.active && !u.branches.length) fail('Chọn chi nhánh làm việc');
+        if (x.pw) { if (String(x.pw).length < 6) fail('Mật khẩu tối thiểu 6 ký tự'); u.salt = env.uid() + env.uid(); u.hash = env.hash(String(x.pw), u.salt); u.fails = 0; u.lock = 0; }
+        if (x.pw || !u.active) db.all('sessions', function (s) { return s.user === u.id && s.id !== ss.id; }).forEach(function (s) { db.del('sessions', s.id); });
+        db.put('users', u); log('', 'Cài đặt', 'Tài khoản ' + u.name);
+      }
+    };
+    function lastShift(b) { return db.all('shifts', function (s) { return s.branch === b && s.status === 'closed'; }).sort(function (x, y) { return y.closeAt - x.closeAt; })[0]; }
+    function shiftSum(s) { var o = { cashIn: 0, cashOut: 0, transfer: 0, card: 0 }; db.all('cash', function (c) { return c.shift === s.id; }).forEach(function (c) { if (c.method === 'cash') o[c.dir > 0 ? 'cashIn' : 'cashOut'] += c.amount; else o[c.method] += c.dir * c.amount; }); return o; }
+    function closed(b, f, t) { return db.all('stays', function (s) { return s.status === 'closed' && s.branch === b && s.day >= f && s.day <= t; }); }
+    function total(l) { return sum(l, function (s) { return s.total; }); }
+    function top(l) { var o = {}; l.forEach(function (s) { s.items.forEach(function (i) { var k = o[i.name] || (o[i.name] = { name: i.name, qty: 0, amount: 0, pid: i.pid }); k.qty += i.qty; k.amount += i.qty * i.price; }); }); return Object.keys(o).map(function (k) { return o[k]; }).sort(function (x, y) { return y.qty - x.qty; }); }
+
+    function report(q) {
+      var f = str(q.from, 10), t = str(q.to, 10), re = /^\d{4}-\d\d-\d\d$/; if (!re.test(f) || !re.test(t) || f > t) fail('Khoảng ngày không hợp lệ'); if (Date.parse(t) - Date.parse(f) > 370 * D) fail('Chọn tối đa 1 năm');
+      var bs = q.branch === 'all' ? myBranches() : [br(q.branch)], R = { total: 0, room: 0, bar: 0, comp: 0, fee: 0, discount: 0, count: 0, cogs: 0, expense: 0, other: 0, cash: 0, transfer: 0, card: 0, days: [], kinds: {}, cats: {}, staff: {}, branches: [], invoices: [], shifts: [] }, day = {}, all = [];
+      for (var d = f; d <= t; d = addDay(d, 1)) day[d] = { day: d, room: 0, bar: 0, comp: 0, total: 0 };
+      var t0 = at(f, '00:00'), t1 = Math.min(now, at(addDay(t, 1), '00:00'));
+      bs.forEach(function (b) {
+        var l = closed(b.id, f, t), used = 0, rooms = db.all('rooms', function (r) { return r.branch === b.id && r.active; }).length; all = all.concat(l);
+        db.all('stays', function (s) { return s.branch === b.id && s.kind !== 'retail' && s.status !== 'void'; }).forEach(function (s) { used += Math.max(0, Math.min(t1, s.out || now) - Math.max(t0, s.in)); });
+        var ex = 0; db.all('cash', function (c) { return c.branch === b.id && c.day >= f && c.day <= t; }).forEach(function (c) { R[c.method] += c.dir * c.amount; if (c.cat === 'Nộp chủ' || !(c.manual || c.cat === 'Nhập hàng')) return; if (c.dir < 0) { ex += c.amount; R.cats[c.cat] = (R.cats[c.cat] || 0) + c.amount; } else R.other += c.amount; });
+        R.expense += ex; R.branches.push({ id: b.id, name: b.name, total: total(l), count: l.filter(function (s) { return s.kind !== 'retail'; }).length, expense: ex, occ: rooms && t1 > t0 ? Math.min(1, used / (rooms * (t1 - t0))) : 0, rooms: rooms });
+        db.all('shifts', function (s) { return s.branch === b.id && s.status === 'closed' && s.day >= f && s.day <= t; }).forEach(function (s) { R.shifts.push(Object.assign({ bname: b.name }, s)); });
+      });
+      all.forEach(function (s) {
+        var x = day[s.day]; x.room += s.sumRoom; x.bar += s.sumBar; x.comp += s.sumComp; x.total += s.total; R.total += s.total; R.room += s.sumRoom; R.bar += s.sumBar; R.comp += s.sumComp; R.fee += s.sumFee; R.discount += s.sumRoom + s.sumBar + s.sumComp + s.sumFee - s.total; R.cogs += sum(s.items, function (i) { return (i.cost || 0) * i.qty; });
+        if (s.kind !== 'retail') { R.count++; var k = R.kinds[s.kind] || (R.kinds[s.kind] = { n: 0, amount: 0 }); k.n++; k.amount += s.sumRoom; } var w = R.staff[s.outBy] || (R.staff[s.outBy] = { n: 0, amount: 0 }); w.n++; w.amount += s.total;
+      });
+      R.days = Object.keys(day).map(function (k) { return day[k]; }); R.top = top(all).slice(0, 12); R.shifts.sort(function (x, y) { return y.closeAt - x.closeAt; });
+      R.invoices = all.sort(function (x, y) { return y.out - x.out; }).slice(0, 1000).map(function (s) { return { id: s.id, code: s.code, roomNo: s.roomNo, name: s.guests[0] ? s.guests[0].name : 'Khách lẻ', kind: s.kind, in: s.in, out: s.out, room: s.sumRoom, bar: s.sumBar, comp: s.sumComp, total: s.total, by: s.outBy }; });
+      R.occ = R.branches.length ? sum(R.branches, function (b) { return b.occ * b.rooms; }) / Math.max(1, sum(R.branches, function (b) { return b.rooms; })) : 0; return R;
+    }
+
+    function state(bid) {
+      var bs = myBranches(); if (!bs.length) fail('Tài khoản chưa được gán chi nhánh'); var b = bs.filter(function (x) { return x.id === bid; })[0] || bs[0]; bid = b.id;
+      var act = function (r) { return r.branch === bid && r.active; }, lead = ROLE[me.role] >= 1, mgr = ROLE[me.role] >= 2, sh = curShift(bid), ls = lastShift(bid), yd = addDay(today, -1);
+      var S = { now: now, me: { id: me.id, name: me.name, role: me.role, login: me.login }, branches: bs.map(function (x) { return { id: x.id, name: x.name, code: x.code, address: x.address, phone: x.phone, bank: x.bank, acc: x.acc, accName: x.accName }; }), branch: bid,
+        types: db.all('types', act), rooms: db.all('rooms', act), stays: db.all('stays', function (s) { return s.branch === bid && s.status === 'open'; }), bookings: db.all('bookings', function (k) { return k.branch === bid && k.status === 'booked'; }).sort(function (x, y) { return x.from - y.from; }) };
+      if (!lead) { S.stays = S.stays.map(function (s) { return { id: s.id, room: s.room, roomNo: s.roomNo, kind: s.kind, in: s.in, rate: s.rate, nights: s.nights, guests: [{ name: 'Có khách' }], items: [], missing: [], fees: [], paid: [], discount: 0 }; }); S.bookings = S.bookings.map(function (k) { return { id: k.id, room: k.room, from: k.from, to: k.to, kind: k.kind, name: 'Đặt trước' }; }); return S; }
+      S.products = db.all('products', act).map(function (r) { if (mgr) return r; var c = Object.assign({}, r); delete c.cost; return c; }); S.assets = db.all('assets', act);
+      S.shift = sh ? Object.assign({ drawer: drawer(sh), sum: shiftSum(sh) }, sh) : null; S.lastLeft = ls ? ls.left : 0;
+      S.cash = sh ? db.all('cash', function (c) { return c.shift === sh.id; }).sort(function (x, y) { return y.at - x.at; }) : [];
+      var td = closed(bid, today, today); S.today = { total: total(td), count: td.filter(function (s) { return s.kind !== 'retail'; }).length, top: top(td), recent: td.sort(function (x, y) { return y.out - x.out; }).slice(0, 30).map(function (s) { return { id: s.id, code: s.code, roomNo: s.roomNo, name: s.guests[0] ? s.guests[0].name : 'Khách lẻ', total: s.total, out: s.out }; }) };
+      if (mgr) {
+        S.today.yday = total(closed(bid, yd, yd)); S.week = []; for (var i = 6; i >= 0; i--) { var d = addDay(today, -i); S.week.push({ day: d, total: total(closed(bid, d, d)) }); }
+        S.all = bs.map(function (x) { var c = curShift(x.id), rm = db.all('rooms', function (r) { return r.branch === x.id && r.active; }); return { id: x.id, name: x.name, address: x.address, total: total(closed(x.id, today, today)), busy: db.all('stays', function (s) { return s.branch === x.id && s.status === 'open'; }).length, rooms: rm.length, dirty: rm.filter(function (r) { return r.state === 'dirty'; }).length, drawer: c ? drawer(c) : null, staff: c ? c.user : '' }; });
+      }
+      if (me.role === 'owner') S.users = db.all('users').map(function (u) { return { id: u.id, name: u.name, login: u.login, role: u.role, branches: u.branches, active: u.active }; });
+      return S;
+    }
+    if (!Object.prototype.hasOwnProperty.call(ACT, a)) fail('Yêu cầu không hợp lệ');
+    var r0 = ACT[a](); if (r0) return r0;
+    if (['report', 'logs', 'guestbook', 'stockLog', 'backup', 'invoice'].indexOf(a) < 0) out.state = state(B || p.branch);
+    return out;
+  }
+  var KIND = { hour: 'Theo giờ', night: 'Qua đêm', day: 'Theo ngày', retail: 'Bán lẻ' };
+  return { run: run, calc: calc, quote: quote, bill: bill, MemDB: MemDB, defaults: defaults, dayOf: dayOf, at: at, addDay: addDay, TABLES: TABLES, KIND: KIND, ROLE: ROLE, money: money };
+}
+</script>
+<script>
+var VB = VBCore(), API_URL = /*APIURL*/'';
+(function () {
+'use strict';
+var S = null, V = { tab: 'dash', fil: '', stay: '', cart: {}, miss: {}, set: 'types' }, token = '', mode = '', busy = false, skew = 0, M = null, demo = null;
+var $ = function (q) { return document.querySelector(q); };
+var LS = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } }, del: function (k) { try { localStorage.removeItem(k); } catch (e) { } } };
+function e(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+function now() { return Date.now() + skew; }
+var money = VB.money, K = VB.KIND;
+function n0(x) { return money(x).slice(0, -1); }
+function iso(t) { return new Date(t + 252e5).toISOString(); }
+function tm(t) { return iso(t).slice(11, 16); }
+function dm(t) { var s = iso(t); return s.slice(8, 10) + '/' + s.slice(5, 7); }
+function dt(t) { return tm(t) + ' ' + dm(t); }
+function when(t) { return VB.dayOf(t) === VB.dayOf(now()) ? tm(t) : dt(t); }
+function dur(ms) { var m = Math.max(0, Math.floor(ms / 6e4)); return m < 60 ? m + 'p' : m < 1440 ? Math.floor(m / 60) + 'g' + ('0' + m % 60).slice(-2) : Math.floor(m / 1440) + ' ngày'; }
+function by(a, id) { return (a || []).filter(function (x) { return x.id === id; })[0]; }
+function rank() { return VB.ROLE[S.me.role]; }
+function val(s) { return Number(String(s || '').replace(/[^\d]/g, '')) || 0; }
+var ROLES = { owner: 'Chủ', manager: 'Quản lý', desk: 'Lễ tân', clean: 'Buồng phòng' }, METH = { cash: 'Tiền mặt', transfer: 'Chuyển khoản', card: 'Thẻ' };
+
+/* ---- biểu tượng ---- */
+var P = { build: 'M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3', dash: 'M4 4h6v6H4zM14 4h6v4h-6zM14 12h6v8h-6zM4 14h6v6H4z', bed: 'M3 19V6M3 16h18v3M21 16v-3a3 3 0 0 0-3-3h-8v6M6.5 11.5h.01', bottle: 'M10 2h4v4l2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10l2-4zM8 13h8', out: 'M14 4H5v16h9M10 12h11M17 8l4 4-4 4', chart: 'M4 4v16h16M7 15l4-5 3 3 6-7', cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', wallet: 'M4 7h15v12H4zM4 7l11-4v4M19 11h-4a2 2 0 0 0 0 4h4', box: 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8', book: 'M5 4h14v16H5zM9 4v16M12 9h4M12 13h4', log: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01', gear: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2', user: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 20a7 7 0 0 1 14 0', ok: 'M5 12l5 5 9-10', x: 'M6 6l12 12M18 6L6 18', clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2', sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19', fix: 'M14 6a4 4 0 0 0 5 5l-9 9-4-4 9-9zM15 3l-1 3', menu: 'M4 7h16M4 12h16M4 17h16', down: 'M6 9l6 6 6-6', lock: 'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3', plus: 'M12 5v14M5 12h14', print: 'M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z', swap: 'M4 8h15l-4-4M20 16H5l4 4', dl: 'M12 4v11M7 11l5 5 5-5M4 20h16', warn: 'M12 4l9 16H3zM12 10v4M12 17h.01', cash: 'M3 7h18v11H3zM12 10a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z', towel: 'M5 5h12a2 2 0 0 1 2 2v12H8V7a2 2 0 0 0-3-2zM8 15h11', robe: 'M9 3l3 5 3-5 5 4-2 4v10H6V11L4 7zM12 8v13M6 15h12', kettle: 'M7 9h9l1 11H6zM9 9a2.500 2.500 0 0 1 5 0M16 11h3v5h-2M7 11L4 9', dryer: 'M4 6h12a4 4 0 0 1 0 8H4zM9 14l1 7h4l-1-7M7 6v8', remote: 'M8 3h8v18H8zM12 7h.01M11 11h.01M13 11h.01M11 14h.01M13 14h.01', key: 'M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM11 12l8-8M16 7l3 3', moon: 'M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z', sheet: 'M4 4h16v16H4zM4 10h16M4 15h16M10 4v16' };
+function I(k) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (P[k] || P.box) + '"/></svg>'; }
+function art(k, c) {
+  c = /^#[0-9a-f]{6}$/i.test(c) ? c : '#5AA9F8'; var o = '<svg viewBox="0 0 40 80" aria-hidden="true">', sh = '<ellipse cx="20" cy="77" rx="13" ry="2.500" fill="#0b143722"/>';
+  if (k === 'can') return o + sh + '<path d="M9 20l3-4h16l3 4v50l-3 5H12l-3-5z" fill="' + c + '"/><path d="M12 16h16l-1-3H13z" fill="#C9D1E0"/><path d="M9 34h22v20H9z" fill="#fff" opacity=".88"/><path d="M13 21v48" stroke="#fff" stroke-width="2.500" opacity=".5"/></svg>';
+  if (k === 'cup') return o + sh + '<path d="M6 28h28l-4 47H10z" fill="' + c + '"/><path d="M4 23h32v6H4z" fill="#fff" stroke="#D5DBEA"/><path d="M11 42h18l-1 15H12z" fill="#fff" opacity=".9"/><path d="M15 17q3-4 0-8M22 17q3-4 0-8" stroke="#B9C2D8" stroke-width="2" fill="none"/></svg>';
+  if (k === 'bag') return o + sh + '<path d="M7 18l3 3 3-3 3 3 4-3 4 3 3-3 3 3 3-3v57H7z" fill="' + c + '"/><circle cx="20" cy="46" r="10" fill="#fff" opacity=".85"/><path d="M11 25v44" stroke="#fff" stroke-width="2" opacity=".4"/></svg>';
+  if (k === 'towel') return o + sh + '<rect x="6" y="32" width="28" height="43" rx="5" fill="#fff" stroke="' + c + '" stroke-width="2"/><path d="M6 42h28M12 52h16M12 59h16" stroke="' + c + '" stroke-width="2"/></svg>';
+  return o + sh + '<rect x="15" y="4" width="10" height="7" rx="2" fill="' + c + '"/><path d="M15 12h10v5c0 5 6 8 6 15v38q0 6-5 6H14q-5 0-5-6V32c0-7 6-10 6-15z" fill="' + c + '" opacity=".85"/><path d="M9 38h22v16H9z" fill="#fff" opacity=".9"/><path d="M13 43h14M13 48h9" stroke="' + c + '" stroke-width="2"/><path d="M14 27q-2 3-2 8M12.500 57v13" stroke="#fff" stroke-width="2.500" opacity=".6" fill="none" stroke-linecap="round"/></svg>';
+}
+
+/* ---- gọi máy chủ ---- */
+function raw(a, p) {
+  var req = { a: a, p: p || {}, t: token };
+  if (mode === 'gas') return new Promise(function (ok, no) { google.script.run.withSuccessHandler(function (r) { ok(JSON.parse(r)); }).withFailureHandler(function () { no(new Error('Mất kết nối, thử lại')); }).api(JSON.stringify(req)); });
+  if (mode === 'demo') return Promise.resolve(demo(req));
+  return fetch(LS.get('vb_url') || API_URL, { method: 'POST', body: JSON.stringify(req) }).then(function (r) { return r.json(); }).catch(function () { throw new Error('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại'); });
+}
+function api(a, p, quiet) {
+  if (busy && !quiet) return Promise.reject(null); if (!quiet) { busy = true; document.body.style.cursor = 'progress'; }
+  p = p || {}; if (!p.branch && S) p.branch = S.branch; var bid = S && S.branch;
+  return raw(a, p).then(function (r) {
+    if (r.error) { if (r.auth) { token = ''; LS.del('vb_' + mode); S = null; close(); gate(); } var x = new Error(r.error); x.r = r; throw x; }
+    if (r.state && !(quiet && S && S.branch !== bid)) { S = r.state; skew = S.now - Date.now(); LS.set('vb_branch', S.branch); } return r;
+  }).then(function (r) { done(quiet); return r; }, function (x) { done(quiet); if (!quiet && x) toast(x.message, 'e'); throw x; });
+}
+function done(q) { if (!q) { busy = false; document.body.style.cursor = ''; } }
+function act(a, p, msg, keep) { return api(a, p).then(function (r) { if (!keep) close(); if (msg) toast(msg, 'k'); render(); return r; }, function (x) { if (x && x.r && x.r.reprice) { api('sync', {}, true).then(render); } return null; }); }
+var tt; function toast(m, c) { var o = $('.toast'); if (o) o.remove(); var d = document.createElement('div'); d.className = 'toast ' + (c || ''); d.setAttribute('role', 'status'); d.textContent = m; document.body.appendChild(d); clearTimeout(tt); tt = setTimeout(function () { d.remove(); }, c === 'e' ? 4500 : 2300); }
+
+/* ---- hộp thoại ---- */
+function open(f) { M = f; var o = $('.sheet'), y = o ? o.scrollTop : 0; $('#modal').innerHTML = '<div class="mask" data-do="bg"><div class="sheet" role="dialog" aria-modal="true">' + f() + '</div></div>'; $('.sheet').scrollTop = y; }
+function close() { M = null; $('#modal').innerHTML = ''; }
+function head(t, s, b, c) { return '<div class="sh">' + (b ? '<div class="bd ' + (c || '') + '">' + e(b) + '</div>' : '') + '<div class="f1"><h2>' + e(t) + '</h2>' + (s ? '<div class="m">' + e(s) + '</div>' : '') + '</div><button class="btn s" data-do="close" aria-label="Đóng">' + I('x') + '</button></div>'; }
+function fld(l, n, v, o) { o = o || {}; return '<label class="f">' + e(l) + (o.area ? '<textarea rows="2" name="' + n + '">' + e(v) + '</textarea>' : '<input name="' + n + '" value="' + e(o.money && v !== '' && v != null ? n0(v) : v) + '" type="' + (o.type || 'text') + '"' + (o.money ? ' inputmode="numeric" data-money' : '') + (o.num ? ' inputmode="numeric"' : '') + (o.ph ? ' placeholder="' + e(o.ph) + '"' : '') + ' autocomplete="' + (o.ac || 'off') + '"' + (o.at || '') + '>') + '</label>'; }
+function sel(l, n, v, opts, at) { return '<label class="f">' + e(l) + '<select name="' + n + '" ' + (at || '') + '>' + opts.map(function (o) { return '<option value="' + e(o[0]) + '"' + (String(o[0]) === String(v) ? ' selected' : '') + '>' + e(o[1]) + '</option>'; }).join('') + '</select></label>'; }
+function form(root) { var o = {}; [].forEach.call((root || $('.sheet') || document).querySelectorAll('[name]'), function (x) { if (x.type === 'checkbox') { if (x.dataset.arr) { o[x.name] = o[x.name] || []; if (x.checked) o[x.name].push(x.value); } else o[x.name] = x.checked; } else o[x.name] = x.hasAttribute('data-money') ? val(x.value) : x.value; }); return o; }
+function seg(cur, opts, act) { return '<div class="seg">' + opts.map(function (o) { return '<button data-do="' + act + '" data-x="' + o[0] + '" class="' + (cur === o[0] ? 'on' : '') + '" aria-pressed="' + (cur === o[0]) + '">' + e(o[1]) + '</button>'; }).join('') + '</div>'; }
+function btn(t, d, x, c, i, at) { return window.VB_ART && i === 'print' ? '' : '<button class="btn ' + (c || '') + '" data-do="' + d + '" data-x="' + e(x == null ? '' : x) + '" ' + (at || '') + '>' + (i ? I(i) : '') + e(t) + '</button>'; }
+
+/* ---- khung ---- */
+var TABS = [['dash', 'Tổng quan', 'dash', 1], ['map', 'Sơ đồ phòng', 'bed', 0], ['bar', 'Minibar', 'bottle', 1], ['out', 'Trả phòng', 'out', 1], ['rep', 'Báo cáo', 'chart', 2], ['shift', 'Ca & quỹ', 'wallet', 1], ['book', 'Đặt phòng', 'cal', 1], ['stock', 'Kho hàng', 'box', 1], ['guest', 'Sổ khách', 'book', 1], ['log', 'Nhật ký', 'log', 2], ['set', 'Cài đặt', 'gear', 0]];
+function tabs() { var t = TABS.filter(function (x) { return rank() >= x[3]; }), m = rank() === 1 ? ['dash', 'map', 'bar', 'out', 'shift'] : rank() ? ['dash', 'map', 'bar', 'out', 'rep'] : ['map', 'set']; return { all: t, main: m }; }
+function render() {
+  if (!S) return; var t = tabs(); if (!t.all.some(function (x) { return x[0] === V.tab; })) V.tab = 'map';
+  var b = by(S.branches, S.branch), sh = S.shift;
+  $('#root').innerHTML = '<div class="app"><header class="card top"><div class="logo">' + I('build') + '</div><button class="t" data-do="branches" aria-label="Đổi chi nhánh"><b><span>' + e(b.name) + '</span>' + I('down') + '</b><small class="el">' + e(rank() ? (sh ? 'Ca của ' + sh.user : 'Chưa mở ca') + ' · ' + S.me.name : S.me.name + ' · Buồng phòng') + '</small></button><span class="pill b" id="clk">' + I('clock') + tm(now()) + '</span><button class="btn s menu" data-do="menu" aria-label="Mở menu">' + I('menu') + '</button></header>' + (mode === 'demo' ? '<div class="row sb wrap" style="margin:-4px 0 12px"><span class="pill y">Bản dùng thử · dữ liệu mẫu</span>' + '<button class="pill" data-do="demoRole">Vai trò: ' + ROLES[S.me.role] + '</button></div>' : '') + '<main>' + VIEW[V.tab]() + '</main></div><nav class="card nav">' + t.all.map(function (x) { return '<button data-do="tab" data-x="' + x[0] + '" class="' + (V.tab === x[0] ? 'on' : '') + (t.main.indexOf(x[0]) < 0 ? ' x' : '') + '"' + (V.tab === x[0] ? ' aria-current="page"' : '') + '>' + I(x[2]) + '<span>' + x[1] + '</span></button>'; }).join('') + '</nav>';
+}
+function H(a, b, r) { return '<div class="h"><h1>' + e(a) + (b ? ' <em>' + e(b) + '</em>' : '') + '</h1>' + (r || '') + '</div>'; }
+function roomState(r) {
+  var s = S.stays.filter(function (x) { return x.room === r.id; })[0]; if (s) return { c: 'busy', s: s };
+  if (r.state === 'dirty') return { c: 'dirty' }; if (r.state === 'fix') return { c: 'fix' };
+  var k = S.bookings.filter(function (x) { return x.room === r.id && x.from < now() + 864e5 && x.to > now(); })[0]; return k ? { c: 'book', k: k } : { c: 'free' };
+}
+function due(s) { return VB.bill(s, now()).due; }
+function over(s) { return s.kind !== 'hour' && now() > due(s) + s.rate.grace * 6e4; }
+function line(pts, h) { // biểu đồ đường
+  var W = 340, mx = Math.max.apply(0, pts.map(function (p) { return p[1]; }).concat(1)), n = pts.length, X = function (i) { return 18 + i * (W - 36) / Math.max(1, n - 1); }, Y = function (v) { return 22 + (h - 48) * (1 - v / mx); }, d = '';
+  pts.forEach(function (p, i) { var x = X(i), y = Y(p[1]); if (!i) d = 'M' + x + ' ' + y; else { var a = X(i - 1), m = (a + x) / 2; d += 'C' + m + ' ' + Y(pts[i - 1][1]) + ' ' + m + ' ' + y + ' ' + x + ' ' + y; } });
+  var st = Math.ceil(n / 8);
+  return '<svg viewBox="0 0 ' + W + ' ' + h + '" width="100%" style="display:block;max-width:600px;margin:0 auto" role="img" aria-label="Biểu đồ doanh thu theo ngày"><defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#EA4335" stop-opacity=".32"/><stop offset="1" stop-color="#FBBC04" stop-opacity=".04"/></linearGradient></defs><path d="' + d + 'L' + X(n - 1) + ' ' + (h - 24) + 'L18 ' + (h - 24) + 'Z" fill="url(#ga)"/><path d="' + d + '" fill="none" stroke="#EA4335" stroke-width="2.500"/>' + pts.map(function (p, i) { var lb = i % st === 0; return '<g><title>' + e(p[0]) + ': ' + money(p[1]) + '</title><circle cx="' + X(i) + '" cy="' + Y(p[1]) + '" r="' + (n > 14 ? 2.5 : 4) + '" fill="var(--solid)" stroke="#EA4335" stroke-width="2"/>' + (lb ? '<text x="' + X(i) + '" y="' + (h - 7) + '" text-anchor="middle" font-size="11" fill="var(--mut)">' + e(p[0]) + '</text>' : '') + (n <= 8 ? '<text x="' + X(i) + '" y="' + (Y(p[1]) - 9) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">' + (p[1] / 1e6).toFixed(1).replace('.', ',') + '</text>' : '') + '</g>'; }).join('') + '</svg>';
+}
+function dl(d) { return d.slice(8) + '/' + d.slice(5, 7); }
+function topBars(l) { if (!l.length) return '<div class="empty">Chưa bán món nào</div>'; l = l.slice(0, 6); var mx = l[0].qty; return '<div class="row" style="align-items:flex-end;justify-content:space-around;gap:4px">' + l.map(function (x) { var pr = S.products.filter(function (q) { return q.id === x.pid || q.name === x.name; })[0] || {}; return '<div style="text-align:center;flex:1;min-width:0"><div class="art" style="height:52px;display:grid;place-items:center">' + art(pr.icon, pr.color).replace('<svg ', '<svg width="26" height="50" ') + '</div><div style="margin:2px auto 0;width:58%;border-radius:6px 6px 0 0;height:' + (8 + 46 * x.qty / mx) + 'px;background:linear-gradient(' + e(pr.color || '#5AA9F8') + ',transparent)"></div><div class="n" style="font-size:16px">' + x.qty + '</div><div class="m el" style="font-size:11px">' + e(x.name) + '</div></div>'; }).join('') + '</div>'; }
+
+var VIEW = {
+  dash: function () {
+    var T = S.today, st = S.rooms.map(roomState), busyN = st.filter(function (x) { return x.c === 'busy'; }).length, al = [], ov = S.stays.filter(over), soon = S.bookings.filter(function (k) { return k.from < now() + 3 * 36e5; }), low = S.products.filter(function (p) { return p.stock <= p.min; }), pc = T.yday ? Math.round((T.total / T.yday - 1) * 100) : null, sold = T.top.reduce(function (a, x) { return a + x.qty; }, 0);
+    if (!S.shift) al.push('<button class="al r" data-do="tab" data-x="shift">' + I('wallet') + 'Chưa mở ca. Bấm để mở ca trước khi thu tiền</button>');
+    ov.forEach(function (s) { al.push('<button class="al r" data-do="stay" data-x="' + s.id + '">' + I('clock') + 'Phòng ' + e(s.roomNo) + ' quá giờ trả ' + dur(now() - due(s)) + '</button>'); });
+    soon.forEach(function (k) { al.push('<button class="al b" data-do="bk" data-x="' + k.id + '">' + I('cal') + e(k.name) + ' đặt phòng ' + e(k.roomNo) + ' lúc ' + when(k.from) + '</button>'); });
+    if (low.length) al.push('<button class="al" data-do="tab" data-x="stock">' + I('box') + 'Sắp hết hàng: ' + e(low.slice(0, 3).map(function (p) { return p.name + ' (' + p.stock + ')'; }).join(', ')) + (low.length > 3 ? '…' : '') + '</button>');
+    var pct = S.rooms.length ? busyN / S.rooms.length : 0;
+    return '<div class="d2"><div class="g"><section class="card"><div class="m">Doanh thu hôm nay</div><div class="n big">' + money(T.total) + '</div>' + (pc != null ? '<span class="pill ' + (pc >= 0 ? 'g' : 'r') + '">' + (pc >= 0 ? '+' : '') + pc + '% so với cả ngày hôm qua</span>' : '<span class="m">' + T.count + ' lượt trả phòng</span>') + (S.week ? line(S.week.map(function (d) { return [dl(d.day), d.total]; }), 150) + '<div class="m" style="text-align:center">7 ngày gần nhất (triệu đồng)</div>' : '') + '</section>' +
+      '<div class="g g2"><button class="card" style="text-align:left" data-do="tab" data-x="map"><div class="row m"><span class="ic" style="background:var(--redS);color:var(--redT)">' + I('bed') + '</span>Có khách</div><div class="row sb"><div class="n mid" style="margin-top:8px">' + busyN + '<span class="m" style="font-size:16px">/' + S.rooms.length + '</span></div><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="var(--soft)" stroke-width="7"/><circle cx="24" cy="24" r="19" fill="none" stroke="#EA4335" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + pct * 119.4 + ' 200" transform="rotate(-90 24 24)"/></svg></div></button><button class="card" style="text-align:left" data-do="tab" data-x="shift"><div class="row m"><span class="ic" style="background:var(--yelS);color:var(--yelT)">' + I('wallet') + '</span>Tiền trong két</div><div class="n" style="font-size:19px;margin-top:13px">' + (S.shift ? money(S.shift.drawer) : '—') + '</div><div class="m">' + (S.shift ? 'Mở ca ' + when(S.shift.openAt) : 'Chưa mở ca') + '</div></button></div>' +
+      '<section class="card"><div class="row sb" style="margin-bottom:8px"><h3>Bán chạy hôm nay</h3><span class="pill b">' + sold + ' món</span></div>' + topBars(T.top) + '</section></div>' +
+      '<div class="g">' + (al.length ? '<section class="g" style="gap:8px">' + al.join('') + '</section>' : '') +
+      (S.all && S.all.length > 1 ? '<section class="card"><h3 style="margin-bottom:6px">Các chi nhánh hôm nay</h3>' + S.all.map(function (b) { return '<button class="li" data-do="branch" data-x="' + b.id + '"><div class="f1"><b>' + e(b.name) + '</b><div class="bars" style="margin:6px 0 4px">' + Array(b.rooms + 1).join('0').split('').map(function (_, i) { return '<i class="' + (i < b.busy ? 'on' : '') + '"></i>'; }).join('') + '</div><div class="m">' + b.busy + '/' + b.rooms + ' phòng · ' + (b.drawer == null ? 'chưa mở ca' : 'két ' + money(b.drawer)) + '</div></div><div class="n">' + money(b.total) + '</div></button>'; }).join('') + '<div class="li"><b>Tổng cộng</b><div class="n">' + money(S.all.reduce(function (a, b) { return a + b.total; }, 0)) + '</div></div></section>' : '') +
+      '<section class="card"><h3 style="margin-bottom:6px">Hoá đơn hôm nay</h3>' + (T.recent.length ? T.recent.slice(0, 8).map(function (s) { return '<button class="li" data-do="inv" data-x="' + s.id + '"><div class="f1"><b>' + e(s.roomNo ? 'Phòng ' + s.roomNo : 'Bán lẻ') + '</b><div class="m el">' + tm(s.out) + ' · ' + e(s.name) + '</div></div><b>' + money(s.total) + '</b></button>'; }).join('') : '<div class="empty">Chưa có hoá đơn nào hôm nay</div>') + '</section></div></div>';
+  },
+  map: function () {
+    var L = { busy: ['Có khách', 'r'], free: ['Trống', ''], dirty: ['Cần dọn', 'y'], book: ['Đặt trước', 'b'], fix: ['Bảo trì', ''] }, st = {}, cnt = {}, fl = {};
+    S.rooms.forEach(function (r) { var x = st[r.id] = roomState(r); cnt[x.c] = (cnt[x.c] || 0) + 1; if (!V.fil || V.fil === x.c) (fl[r.floor] = fl[r.floor] || []).push(r); });
+    return H('Sơ đồ', 'phòng', rank() ? btn('Đặt phòng', 'bookNew', '', 's p', 'cal') : '') + '<div class="scroll">' + Object.keys(L).map(function (k) { return '<button class="pill ' + (V.fil === k ? 'on' : L[k][1]) + '" data-do="fil" data-x="' + k + '" aria-pressed="' + (V.fil === k) + '">' + L[k][0] + ' <b>' + (cnt[k] || 0) + '</b></button>'; }).join('') + '</div>' +
+      Object.keys(fl).sort(function (a, b) { return b - a; }).map(function (f) { return '<div class="fl">Tầng ' + e(f) + '</div><div class="rooms">' + fl[f].sort(function (a, b) { return a.no.localeCompare(b.no, 'vi', { numeric: true }); }).map(function (r) { var x = st[r.id], t = by(S.types, r.type) || {}, s = x.s; return '<button class="rm ' + x.c + (s && over(s) ? ' over' : '') + '" data-do="room" data-x="' + r.id + '"><b>' + e(r.no) + '</b><i>' + e(t.name) + '</i><span class="s">' + (s ? (over(s) ? 'Quá giờ' : s.kind === 'hour' ? dur(now() - s.in) : K[s.kind]) : x.k ? 'Đặt ' + when(x.k.from) : { free: 'Trống', dirty: 'Cần dọn', fix: 'Bảo trì' }[x.c]) + '</span>' + I({ busy: 'user', free: 'ok', dirty: 'sun', book: 'clock', fix: 'fix' }[x.c]) + '</button>'; }).join('') + '</div>'; }).join('') + (Object.keys(fl).length ? '' : '<div class="card empty">Không có phòng nào ở trạng thái này</div>');
+  },
+  bar: function () {
+    var s = by(S.stays, V.stay), rt = !s, c = s ? VB.bill(s, now()) : null, tot = 0;
+    var cart = S.products.filter(function (p) { return V.cart[p.id]; }); cart.forEach(function (p) { tot += p.price * V.cart[p.id]; });
+    return H('Trừ kho,', 'cộng thẳng tiền phòng') + '<div class="scroll"><button class="pill ' + (rt ? 'on' : '') + '" data-do="pick" data-x="">' + I('user') + 'Khách lẻ</button>' + S.stays.slice().sort(function (a, b) { return a.roomNo.localeCompare(b.roomNo, 'vi', { numeric: true }); }).map(function (x) { return '<button class="pill ' + (s === x ? 'on' : '') + '" data-do="pick" data-x="' + x.id + '">' + I('bed') + e(x.roomNo) + '</button>'; }).join('') + '</div><div class="d2"><div class="prods">' +
+      S.products.map(function (p) { var q = rt ? V.cart[p.id] || 0 : s.items.reduce(function (a, i) { return a + (i.pid === p.id ? i.qty : 0); }, 0); return '<button class="pr ' + (q ? 'on' : '') + '" data-do="add" data-x="' + p.id + '" ' + (p.stock - (rt ? q : 0) <= 0 ? 'disabled' : '') + '>' + (q ? '<span class="q">' + q + '</span>' : '') + '<div class="art">' + art(p.icon, p.color) + '</div><b>' + e(p.name) + '</b><div class="c">' + money(p.price) + '</div><span class="m">Tồn ' + (p.stock - (rt ? q : 0)) + '</span></button>'; }).join('') + '</div><section class="card">' +
+      (rt ? '<h3>Bán lẻ tại quầy</h3>' + (cart.length ? cart.map(function (p) { return '<div class="li"><div class="f1">' + e(p.name) + ' × ' + V.cart[p.id] + '</div><div class="row"><b>' + n0(p.price * V.cart[p.id]) + '</b>' + btn('−1', 'cartDec', p.id, 's', '', 'aria-label="Bớt 1 ' + e(p.name) + '"') + '</div></div>'; }).join('') : '<div class="empty">Chạm món để thêm. Chọn số phòng ở trên nếu muốn cộng vào tiền phòng</div>') + '<div class="tot"><span>Tổng tiền</span><span class="n">' + money(tot) + '</span></div>' + (cart.length ? '<div style="margin-top:10px">' + btn('Thu tiền', 'sell', tot, 'gr w', 'cash') + '</div>' : '')
+        : '<div class="row sb"><h3>Hoá đơn phòng ' + e(s.roomNo) + '</h3><span class="m el">' + e(s.guests[0].name) + '</span></div>' + billLines(s, c, true) + '<div class="tot"><span>Tạm tính</span><span class="n">' + money(c.total) + '</span></div>') + '</section></div>';
+  },
+  out: function () {
+    var s = by(S.stays, V.stay);
+    if (!s) return H('Chọn phòng', 'cần trả') + (S.stays.length ? '<div class="g">' + S.stays.slice().sort(function (a, b) { return due(a) - due(b); }).map(function (x) { var c = VB.bill(x, now()); return '<button class="card row" style="text-align:left;padding:12px" data-do="pick" data-x="' + x.id + '"><div class="sh" style="margin:0"><div class="bd r">' + e(x.roomNo) + '</div></div><div class="f1"><b class="el" style="display:block">' + e(x.guests[0].name) + '</b><div class="m">' + K[x.kind] + ' · vào ' + when(x.in) + '</div>' + (over(x) ? '<span class="pill r" style="padding:2px 9px">Quá giờ trả</span>' : '') + '</div><div class="n">' + money(c.total) + '</div></button>'; }).join('') + '</div>' : '<div class="card empty">Không có phòng nào đang có khách</div>');
+    var f = fake(s), c = VB.bill(f, now());
+    return H('Thiếu đồ?', 'Cộng tiền đền', btn('Phòng khác', 'pick', '', 's', 'swap')) + '<div class="d2"><div><div class="card row" style="padding:12px;margin-bottom:12px"><div class="sh" style="margin:0"><div class="bd r">' + e(s.roomNo) + '</div></div><div class="f1"><h3>Trả phòng ' + e(s.roomNo) + '</h3><div class="m">Vào ' + when(s.in) + ' · ' + dur(now() - s.in) + ' · ' + K[s.kind] + ' · ' + e(s.guests[0].name) + '</div></div></div><div class="row sb" style="margin-bottom:8px"><h3>Kiểm đồ trong phòng</h3><span class="m">Chạm món bị thiếu</span></div><div class="as">' + S.assets.map(function (a) { var q = V.miss[a.id] || 0; return '<button class="a1 ' + (q ? 'bad' : '') + '" data-do="miss" data-x="' + a.id + '"><span class="ic">' + I(a.icon) + '</span><span class="f1"><b>' + e(a.name) + '</b><span class="m">SL ' + a.qty + ' · đền ' + n0(a.price) + '</span><br><span class="pill ' + (q ? 'r' : 'g') + '" style="padding:2px 9px;font-size:12px">' + (q ? 'Thiếu ' + q + ' · +' + (q * a.price / 1000) + 'k' : 'Đủ') + '</span></span></button>'; }).join('') + '</div></div><section class="card">' + billLines(f, c, false) + '<div class="row sb" style="margin-top:12px"><div class="m">' + (c.left < 0 ? 'Hoàn lại khách' : 'Còn phải thu') + '</div><div class="n" style="font-size:30px;font-weight:900">' + money(Math.abs(c.left)) + '</div></div><div class="g" style="margin-top:12px">' + btn(c.left > 0 ? 'Thu tiền & trả phòng' : 'Hoàn tất trả phòng', 'payOut', '', 'gr w', 'cash') + '<div class="row wrap">' + btn('Phụ thu', 'fee', s.id, 's', 'plus') + (rank() > 1 ? btn('Giảm giá', 'disc', s.id, 's') : '') + btn('In tạm tính', 'printTmp', s.id, 's', 'print') + '</div></div></section></div>';
+  },
+  book: function () {
+    return H('Đặt phòng', 'trước', btn('Thêm đặt phòng', 'bookNew', '', 'p', 'plus')) + (S.bookings.length ? '<div class="g">' + S.bookings.map(function (k) { return '<button class="card row" style="text-align:left;padding:12px" data-do="bk" data-x="' + k.id + '"><div class="sh" style="margin:0"><div class="bd">' + e(k.roomNo) + '</div></div><div class="f1"><b>' + e(k.name) + '</b><div class="m">' + dt(k.from) + ' → ' + dt(k.to) + ' · ' + K[k.kind] + '</div><div class="m">' + e([k.phone, k.source].filter(Boolean).join(' · ')) + '</div></div><div>' + (k.deposit ? '<span class="pill g">Cọc ' + n0(k.deposit) + '</span>' : '<span class="pill">Chưa cọc</span>') + (k.from < now() ? '<br><span class="pill r" style="margin-top:4px">Trễ giờ đến</span>' : '') + '</div></button>'; }).join('') + '</div>' : '<div class="card empty">Chưa có đặt phòng nào. Bấm "Thêm đặt phòng" khi khách gọi giữ phòng</div>');
+  },
+  shift: function () {
+    var h = S.shift; if (!h) return H('Ca &', 'quỹ tiền') + '<section class="card g" id="so" style="max-width:480px"><p>Đếm tiền lẻ đang có trong két rồi mở ca. Ca trước để lại <b>' + money(S.lastLeft) + '</b>.</p>' + fld('Tiền mặt đầu ca', 'cash', S.lastLeft, { money: 1 }) + btn('Mở ca', 'shiftOpen', '', 'p w', 'ok') + '</section>';
+    var m = h.sum;
+    return H('Ca &', 'quỹ tiền', '<div class="row">' + btn('Thu / chi', 'cashNew', '', '', 'plus') + btn('Chốt ca', 'shiftClose', '', 'p', 'lock') + '</div>') + '<div class="d2"><div class="g"><section class="card"><div class="m">Tiền mặt phải có trong két</div><div class="n big">' + money(h.drawer) + '</div><div class="m">Ca của ' + e(h.user) + ' · mở ' + when(h.openAt) + '</div></section><section class="card">' + [['Đầu ca', h.openCash], ['Thu tiền mặt', m.cashIn], ['Chi tiền mặt', -m.cashOut], ['Chuyển khoản', m.transfer], ['Quẹt thẻ', m.card]].map(function (x) { return '<div class="li"><span>' + x[0] + '</span><b>' + money(x[1]) + '</b></div>'; }).join('') + '</section></div><section class="card"><h3>Thu chi trong ca</h3>' + (S.cash.length ? S.cash.map(function (c) { return '<div class="li"><div class="f1"><b>' + e(c.cat) + '</b><div class="m">' + tm(c.at) + ' · ' + METH[c.method] + ' · ' + e(c.note || c.by) + '</div></div><b style="color:var(--' + (c.dir > 0 ? 'greenT' : 'redT') + ')">' + (c.dir > 0 ? '+' : '−') + n0(c.amount) + '</b></div>'; }).join('') : '<div class="empty">Chưa thu chi gì trong ca này</div>') + '</section></div>';
+  },
+  stock: function () {
+    return H('Kho', 'hàng', rank() > 1 ? btn('Lịch sử kho', 'stockLog', '', 's', 'log') : '') + '<section class="card">' + S.products.map(function (p) { return '<div class="li"><div class="row f1"><span style="width:26px;display:grid">' + art(p.icon, p.color).replace('<svg ', '<svg width="24" height="46" ') + '</span><div class="f1"><b>' + e(p.name) + '</b><div class="m">Bán ' + money(p.price) + (p.cost != null ? ' · vốn ' + money(p.cost) : '') + '</div></div></div><div class="row"><span class="pill ' + (p.stock <= p.min ? 'r' : 'g') + '">Tồn ' + p.stock + '</span>' + btn('Nhập', 'stIn', p.id, 's p') + (rank() > 1 ? btn('Kiểm', 'stSet', p.id, 's') : '') + '</div></div>'; }).join('') + '</section>';
+  },
+  guest: function () { var d = VB.dayOf(now()), q = V.gq = V.gq || { from: d, to: d }; return H('Sổ', 'khách lưu trú', btn('Tải Excel (CSV)', 'gCsv', '', 's', 'dl')) + rng(q, 'gGo') + '<section class="card tw">' + (V.gr ? V.gr.length ? '<table><tr><th>Họ tên</th><th>Giấy tờ</th><th>Ngày sinh</th><th>Phòng</th><th>Đến</th><th>Đi</th><th>Địa chỉ</th><th>Quốc tịch</th></tr>' + V.gr.map(function (g) { return '<tr><td><b>' + e(g.name) + '</b></td><td>' + e(g.idno) + '</td><td>' + e(g.dob) + '</td><td>' + e(g.room) + '</td><td>' + dt(g.in) + '</td><td>' + (g.out ? dt(g.out) : 'Đang ở') + '</td><td>' + e(g.addr) + '</td><td>' + e(g.nat) + '</td></tr>'; }).join('') + '</table>' : '<div class="empty">Không có khách trong khoảng ngày này</div>' : '<div class="empty">Đang tải…</div>') + '</section>'; },
+  log: function () { return H('Nhật ký', 'thao tác', '<input class="in" style="width:auto;margin:0" type="date" id="ld" aria-label="Ngày" value="' + (V.ld || VB.dayOf(now())) + '">') + '<section class="card">' + (V.lr ? V.lr.length ? V.lr.map(function (l) { return '<div class="li"><div class="f1"><b>' + e(l.act) + '</b><div class="m">' + e(l.text) + '</div></div><div class="m">' + tm(l.at) + '<br>' + e(l.user) + '</div></div>'; }).join('') : '<div class="empty">Ngày này chưa có thao tác nào</div>' : '<div class="empty">Đang tải…</div>') + '</section>'; },
+  rep: function () {
+    var q = V.rq = V.rq || { from: VB.addDay(VB.dayOf(now()), -6), to: VB.dayOf(now()), branch: S.branches.length > 1 ? 'all' : S.branch }, R = V.rr;
+    var h = H('Báo cáo', 'doanh thu', R ? '<div class="row">' + btn('Tải Excel (CSV)', 'rCsv', '', 's', 'dl') + '</div>' : '') + '<div class="scroll">' + [['1', 'Hôm nay'], ['7', '7 ngày'], ['m', 'Tháng này'], ['l', 'Tháng trước']].map(function (x) { return '<button class="pill ' + (q.k === x[0] ? 'on' : '') + '" data-do="preset" data-x="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' + rng(q, 'rGo', S.branches.length > 1); if (!R) return h + '<div class="card empty">Đang tải…</div>';
+    var profit = R.total + R.other - R.expense, mx = Math.max.apply(0, R.branches.map(function (b) { return b.total; }).concat(1));
+    function kv(t, l) { return '<section class="card"><h3 style="margin-bottom:4px">' + t + '</h3>' + (l.length ? l.map(function (x) { return '<div class="li"><div class="f1">' + e(x[0]) + (x[2] ? '<div class="m">' + e(x[2]) + '</div>' : '') + '</div><b>' + x[1] + '</b></div>'; }).join('') : '<div class="empty">Chưa có số liệu</div>') + '</section>'; }
+    return h + '<div class="g g2 d4" style="margin-bottom:12px">' + [['Doanh thu', money(R.total)], ['Chi phí', money(R.expense)], ['Thu trừ chi', money(profit)], ['Công suất phòng', Math.round(R.occ * 100) + '%']].map(function (x) { return '<section class="card"><div class="m">' + x[0] + '</div><div class="n" style="font-size:19px;margin-top:4px">' + x[1] + '</div></section>'; }).join('') + '</div><div class="d2"><div class="g"><section class="card"><h3>Doanh thu theo ngày' + (R.days.length <= 8 ? ' (triệu đồng)' : '') + '</h3>' + line(R.days.map(function (d) { return [dl(d.day), d.total]; }), 190) + '</section>' +
+      (R.branches.length > 1 ? '<section class="card"><h3>So sánh chi nhánh</h3>' + R.branches.map(function (b) { return '<div class="li"><div class="f1"><div class="row sb"><b>' + e(b.name) + '</b><b>' + money(b.total) + '</b></div><div style="height:10px;border-radius:9px;background:var(--soft);margin:7px 0"><div style="height:10px;border-radius:9px;background:linear-gradient(90deg,#EA4335,#FBBC04);width:' + 100 * b.total / mx + '%"></div></div><div class="m" style="text-align:left">' + b.count + ' lượt · công suất ' + Math.round(b.occ * 100) + '% · chi ' + money(b.expense) + '</div></div></div>'; }).join('') + '</section>' : '') +
+      '<section class="card tw"><h3 style="margin-bottom:6px">Hoá đơn (' + R.invoices.length + ')</h3>' + (R.invoices.length ? '<table><tr><th>Mã</th><th>Phòng</th><th>Khách</th><th>Ra</th><th class="ar">Tổng</th></tr>' + R.invoices.slice(0, V.more ? 1000 : 15).map(function (s) { return '<tr><td><button data-do="inv" data-x="' + s.id + '" style="color:var(--blueT);font-weight:700;padding:4px 0">' + e(s.code) + '</button></td><td>' + e(s.roomNo || '—') + '</td><td>' + e(s.name) + '</td><td>' + dt(s.out) + '</td><td class="ar"><b>' + n0(s.total) + '</b></td></tr>'; }).join('') + '</table>' + (!V.more && R.invoices.length > 15 ? btn('Xem tất cả', 'more', '', 's w') : '') : '<div class="empty">Chưa có hoá đơn</div>') + '</section></div><div class="g">' +
+      kv('Nguồn doanh thu', [['Tiền phòng', money(R.room)], ['Minibar, bán lẻ', money(R.bar), 'Giá vốn ' + money(R.cogs)], ['Đền bù đồ', money(R.comp)], ['Phụ thu, cọc giữ lại', money(R.fee)], ['Giảm giá', '−' + money(R.discount)]]) + kv('Kiểu thuê', Object.keys(R.kinds).map(function (k) { return [K[k], money(R.kinds[k].amount), R.kinds[k].n + ' lượt']; })) + kv('Tiền thực thu', [['Tiền mặt', money(R.cash)], ['Chuyển khoản', money(R.transfer)], ['Thẻ', money(R.card)]]) + kv('Chi phí', Object.keys(R.cats).map(function (k) { return [k, money(R.cats[k])]; })) + kv('Nhân viên thu tiền', Object.keys(R.staff).map(function (k) { return [k, money(R.staff[k].amount), R.staff[k].n + ' hoá đơn']; })) + kv('Hàng bán chạy', R.top.map(function (x) { return [x.name + ' × ' + x.qty, money(x.amount)]; })) +
+      kv('Chốt ca', R.shifts.slice(0, 30).map(function (s) { return [s.user + ' · ' + s.bname, s.diff ? 'Lệch ' + money(s.diff) : 'Khớp', dt(s.openAt) + ' → ' + dt(s.closeAt) + ' · nộp ' + money(s.handover) + (s.closeNote ? ' · ' + s.closeNote : '')]; })) + '</div></div>';
+  },
+  set: function () {
+    var T = [['types', 'Bảng giá', 2], ['rooms', 'Phòng', 2], ['products', 'Sản phẩm', 2], ['assets', 'Đồ phòng', 2], ['branches', 'Chi nhánh', 3], ['users', 'Nhân viên', 3], ['me', 'Tài khoản', 0]].filter(function (x) { return rank() >= x[2]; }); if (!T.some(function (x) { return x[0] === V.set; })) V.set = 'me'; var t = V.set, h = H('Cài đặt', '', t !== 'me' ? btn('Thêm', 'edit', '', 'p', 'plus') : '') + '<div class="scroll">' + T.map(function (x) { return '<button class="pill ' + (t === x[0] ? 'on' : '') + '" data-do="setTab" data-x="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
+    if (t === 'me') return h + '<section class="card g" style="max-width:480px"><div class="row sb"><div><b>' + e(S.me.name) + '</b><div class="m">' + ROLES[S.me.role] + ' · ' + e(S.me.login) + '</div></div>' + btn('Đăng xuất', 'logout', '', 's rd', 'out') + '</div>' + btn(document.documentElement.classList.contains('dark') ? 'Chuyển nền sáng' : 'Chuyển nền tối', 'theme', '', 'w', 'moon') + btn('Đổi mật khẩu', 'passwd', '', 'w', 'lock') + (rank() > 2 ? btn('Tải bản sao lưu toàn bộ dữ liệu', 'backup', '', 'w', 'dl') : '') + (mode === 'demo' ? btn('Làm lại dữ liệu mẫu', 'demoReset', '', 'w') : '') + '</section>';
+    var L = { types: function (r) { return [r.name, r.firstHours + ' giờ đầu ' + n0(r.first) + ' · thêm giờ ' + n0(r.next) + ' · đêm ' + n0(r.night) + ' · ngày ' + n0(r.day)]; }, rooms: function (r) { return ['Phòng ' + r.no, 'Tầng ' + r.floor + ' · ' + (by(S.types, r.type) || {}).name]; }, products: function (r) { return [r.name, 'Bán ' + money(r.price) + ' · vốn ' + money(r.cost) + ' · báo hết khi còn ' + r.min]; }, assets: function (r) { return [r.name, 'SL ' + r.qty + ' · đền ' + money(r.price)]; }, branches: function (r) { return [r.name, [r.address, r.phone].filter(Boolean).join(' · ') || 'Chưa có địa chỉ']; }, users: function (r) { return [r.name + (r.active ? '' : ' (đã khoá)'), ROLES[r.role] + ' · ' + r.login + (r.role === 'owner' ? '' : ' · ' + r.branches.map(function (i) { return (by(S.branches, i) || {}).name; }).filter(Boolean).join(', '))]; } }[t];
+    return h + '<section class="card">' + (S[t] || []).slice().sort(function (a, b) { return t === 'rooms' ? a.no.localeCompare(b.no, 'vi', { numeric: true }) : 0; }).map(function (r) { var x = L(r); return '<button class="li" data-do="edit" data-x="' + r.id + '"><div class="f1"><b>' + e(x[0]) + '</b><div class="m">' + e(x[1]) + '</div></div><span class="pill">Sửa</span></button>'; }).join('') + '</section>';
+  }
+};
+function rng(q, go, br) { return '<div class="card row wrap" style="padding:12px;margin-bottom:12px" id="rng">' + (br ? '<div class="f1" style="min-width:190px">' + sel('Chi nhánh', 'branch', q.branch, [['all', 'Tất cả chi nhánh']].concat(S.branches.map(function (b) { return [b.id, b.name]; }))) + '</div>' : '') + '<div class="f1" style="min-width:130px">' + fld('Từ ngày', 'from', q.from, { type: 'date' }) + '</div><div class="f1" style="min-width:130px">' + fld('Đến ngày', 'to', q.to, { type: 'date' }) + '</div>' + btn('Xem', go, '', 'p', '', 'style="align-self:flex-end"') + '</div>'; }
+function fake(s) { var f = Object.assign({}, s); f.missing = S.assets.filter(function (a) { return V.miss[a.id]; }).map(function (a) { return { name: a.name, price: a.price, qty: V.miss[a.id] }; }); return f; }
+function billLines(s, c, ed) {
+  var L = function (a, b, x) { return '<div class="li"><div class="f1">' + a + '</div><div class="row"><b>' + b + '</b>' + (x || '') + '</div></div>'; };
+  return c.lines.map(function (x) { return L(e(x[0]), n0(x[1])); }).join('') + s.items.map(function (i) { return L(e(i.name) + ' × ' + i.qty, '+' + n0(i.price * i.qty), ed ? btn('−1', 'dec', i.pid, 's', '', 'aria-label="Bớt 1 ' + e(i.name) + '"') : ''); }).join('') + s.missing.map(function (i) { return L('<span style="color:var(--redT)">Đền ' + e(i.name) + ' × ' + i.qty + '</span>', '+' + n0(i.price * i.qty)); }).join('') + s.fees.map(function (i) { return L(e(i.name), '+' + n0(i.amount)); }).join('') + (c.discount ? L('Giảm giá', '−' + n0(c.discount)) : '') + (c.paid ? L('Đã trả trước', '−' + n0(c.paid)) : '');
+}
+
+/* ---- thanh toán ---- */
+function payBox(amt, memo) {
+  var b = by(S.branches, S.branch), m = V.pm = V.pm || 'cash', h = seg(m, [['cash', 'Tiền mặt'], ['transfer', 'Chuyển khoản'], ['card', 'Thẻ'], ['mix', 'Kết hợp']], 'pm'), tr = m === 'transfer' ? amt : 0;
+  if (m === 'cash') h += '<div class="scroll" style="margin-top:8px;padding-bottom:0">' + [5e4, 1e5, 2e5, 5e5, 1e6].filter(function (x) { return x > amt; }).slice(0, 4).map(function (x) { return '<span class="pill">Khách đưa ' + n0(x) + ' → thối ' + n0(x - amt) + '</span>'; }).join('') + '</div>';
+  if (m === 'mix') h += '<div style="margin-top:8px">' + fld('Phần tiền mặt (còn lại chuyển khoản)', 'mixcash', V.mix || 0, { money: 1 }) + '</div>';
+  if (tr) h += b.bank && b.acc ? '<div style="text-align:center;margin-top:10px"><img alt="Mã QR chuyển khoản ' + money(tr) + '" style="width:220px;max-width:100%;border-radius:14px;background:#fff" src="https://img.vietqr.io/image/' + encodeURIComponent(b.bank) + '-' + encodeURIComponent(b.acc) + '-compact2.png?amount=' + tr + '&addInfo=' + encodeURIComponent(memo || '') + '&accountName=' + encodeURIComponent(b.accName || '') + '"></div>' : '<p class="m" style="margin-top:8px">Muốn hiện mã QR đúng số tiền, thêm số tài khoản trong Cài đặt → Chi nhánh</p>';
+  return h;
+}
+function payVal(amt) { var m = V.pm || 'cash', o = {}; if (m === 'mix') { var c = Math.min(amt, val(($('[name=mixcash]') || {}).value)); o.cash = c; o.transfer = amt - c; } else o[m] = amt; return o; }
+
+/* ---- hành động ---- */
+var CK = null;
+function guestForm(g, i) { return '<div class="g" style="gap:8px;border-top:' + (i ? '1px solid var(--line)' : '0') + ';padding-top:' + (i ? 10 : 0) + 'px" data-g>' + fld(i ? 'Khách đi cùng ' + i : 'Họ tên khách', 'name', g.name, { ph: 'Nguyễn Văn A' }) + '<div class="g g2" style="gap:8px">' + fld('CCCD / hộ chiếu', 'idno', g.idno, { at: ' data-id' }) + fld('Ngày sinh', 'dob', g.dob, { ph: '01/01/1990' }) + '</div>' + (CK.more ? fld('Địa chỉ thường trú', 'addr', g.addr) + fld('Quốc tịch', 'nat', g.nat || 'Việt Nam') : '') + '</div>'; }
+function keepGuests() { if (!CK) return; var gs = document.querySelectorAll('[data-g]'); if (gs.length) CK.guests = [].map.call(gs, function (x, i) { return Object.assign({}, CK.guests[i], form(x)); }); ['phone', 'note', 'pre'].forEach(function (k) { var x = $('.sheet [name=' + k + ']'); if (x) CK[k] = k === 'pre' ? val(x.value) : x.value; }); }
+function guestPart() { return CK.guests.map(guestForm).join('') + '<div class="row wrap">' + btn('Thêm khách', 'gAdd', '', 's', 'plus') + (CK.more ? '' : btn('Thêm địa chỉ, quốc tịch', 'gMore', '', 's')) + '</div>' + fld('Điện thoại', 'phone', CK.phone, { type: 'tel' }); }
+function checkin(r, k) {
+  CK = { room: r, booking: k, kind: k ? k.kind : 'hour', nights: k ? k.nights : 1, guests: [{ name: k ? k.name : '' }], phone: k ? k.phone : '', pre: 0 }; V.pm = 'cash';
+  open(function () {
+    var t = by(S.types, r.type), c = VB.quote(t, CK.kind, now(), CK.guests.length, CK.nights);
+    return head('Nhận phòng ' + r.no, 'Loại ' + t.name + ' · Tầng ' + r.floor + ' · Giờ vào ' + tm(now()), r.no) + '<div class="g">' + guestPart() + seg(CK.kind, [['hour', 'Theo giờ'], ['night', 'Qua đêm'], ['day', 'Theo ngày']], 'ckKind') + (CK.kind === 'day' ? '<div class="row sb"><b>Số ngày</b><div class="row">' + btn('−', 'ckN', -1, 's', '', 'aria-label="Bớt ngày"') + '<b class="n" style="min-width:26px;text-align:center">' + CK.nights + '</b>' + btn('+', 'ckN', 1, 's', '', 'aria-label="Thêm ngày"') + '</div></div>' : '') + '<div class="est"><div class="m">Tạm tính · ' + (CK.kind === 'hour' ? 'thêm mỗi giờ ' + money(t.next) : 'trả trước ' + dt(c.due)) + '</div><div class="n">' + money(c.total) + '</div>' + (c.lines.length > 1 ? '<div class="m">' + e(c.lines.map(function (l) { return l[0] + ' ' + n0(l[1]); }).join(' + ')) + '</div>' : '') + '<span class="pill y" style="margin-top:6px">' + I('lock') + 'Giá khoá theo bảng giá của chủ</span></div>' + (k && k.deposit ? '<div class="al b">Đã cọc ' + money(k.deposit) + ', tự trừ khi trả phòng</div>' : '') + fld('Thu trước (nếu có)', 'pre', CK.pre || '', { money: 1 }) + seg(V.pm === 'mix' ? 'cash' : V.pm, [['cash', 'Tiền mặt'], ['transfer', 'Chuyển khoản'], ['card', 'Thẻ']], 'pmCk') + fld('Ghi chú', 'note', CK.note) + btn('Nhận phòng', 'ckGo', '', 'p w', 'ok') + '</div>';
+  });
+}
+function staySheet(id) {
+  open(function () {
+    var s = by(S.stays, id); if (!s) return head('Phòng đã trả'); var c = VB.bill(s, now());
+    return head('Phòng ' + s.roomNo, K[s.kind] + (s.kind === 'day' ? ' × ' + s.nights : '') + ' · vào ' + when(s.in) + ' · ' + dur(now() - s.in), s.roomNo, 'r') + '<div class="g"><div class="row sb"><div class="f1"><b>' + e(s.guests.map(function (g) { return g.name; }).join(', ')) + '</b><div class="m">' + e([s.phone, s.guests[0].idno && 'CCCD ' + s.guests[0].idno, s.kind !== 'hour' && 'hạn trả ' + dt(c.due)].filter(Boolean).join(' · ')) + '</div>' + (s.note ? '<div class="m">Ghi chú: ' + e(s.note) + '</div>' : '') + '</div>' + btn('Sửa', 'gEdit', id, 's') + '</div><div>' + billLines(s, c) + '</div><div class="tot"><span>' + (c.paid ? 'Còn lại' : 'Tạm tính') + '</span><span class="n">' + money(c.left) + '</span></div><div class="g g2">' + btn('Trả phòng', 'goOut', id, 'gr', 'out') + btn('Minibar', 'goBar', id, 'p', 'bottle') + btn('Thu trước', 'prepay', id, '', 'cash') + btn('Đổi phòng', 'mv', id, '', 'swap') + btn('Phụ thu', 'fee', id, '', 'plus') + (rank() > 1 ? btn('Đổi kiểu thuê', 'kd', id, '', 'clock') : '') + btn('Huỷ lượt', 'vd', id, 'rd', 'x') + '</div></div>';
+  });
+}
+function bookForm(r) {
+  var t0 = Math.ceil((now() + 36e5) / 18e5) * 18e5; CK = null; V.pm = 'cash'; V.bf = { room: r ? r.id : S.rooms[0] && S.rooms[0].id, from: iso(t0).slice(0, 16), kind: 'day', nights: 1 };
+  open(function () { var f = V.bf, rm = by(S.rooms, f.room); if (!rm) return head('Chưa có phòng'); var t = by(S.types, rm.type), a = f.from.split('T'), q = VB.quote(t, f.kind, VB.at(a[0], a[1] || '14:00'), 1, val(f.nights) || 1); return head('Đặt phòng trước', '', '') + '<div class="g">' + fld('Tên khách', 'name', f.name) + '<div class="g g2">' + fld('Điện thoại', 'phone', f.phone, { type: 'tel' }) + sel('Nguồn', 'source', f.source, ['Gọi điện', 'Zalo / Facebook', 'Booking.com', 'Agoda', 'Traveloka', 'Khách quen', 'Khác'].map(function (x) { return [x, x]; })) + '</div><div class="g g2">' + sel('Phòng', 'room', f.room, S.rooms.slice().sort(function (x, y) { return x.no.localeCompare(y.no, 'vi', { numeric: true }); }).map(function (x) { return [x.id, x.no + ' · ' + (by(S.types, x.type) || {}).name]; }), 'data-re') + sel('Kiểu thuê', 'kind', f.kind, [['hour', K.hour], ['night', K.night], ['day', K.day]], 'data-re') + '</div>' + fld('Giờ đến', 'from', f.from, { type: 'datetime-local', at: ' data-re' }) + (f.kind === 'day' ? fld('Số ngày', 'nights', f.nights, { type: 'number', at: ' min="1" max="90" data-re' }) : '') + '<div class="est"><div class="m">Dự kiến · trả ' + dt(q.due) + '</div><div class="n" style="font-size:26px">' + money(q.total) + '</div></div>' + fld('Tiền cọc (nếu có)', 'dep', f.dep || '', { money: 1 }) + seg(V.pm, [['cash', 'Tiền mặt'], ['transfer', 'Chuyển khoản'], ['card', 'Thẻ']], 'pmBk') + fld('Ghi chú', 'note', f.note) + btn('Lưu đặt phòng', 'bookGo', '', 'p w', 'ok') + '</div>'; });
+}
+function ask(t, sub, fields, label, cls, go) { V.go = go; open(function () { return head(t, sub) + '<div class="g">' + fields + btn(label, 'askGo', '', cls + ' w', 'ok') + '</div>'; }); }
+function one(m, a) { var o = {}; if (a) o[m === 'mix' ? 'cash' : m] = a; return o; }
+var METHS = Object.keys(METH).map(function (k) { return [k, METH[k]]; });
+function load() {
+  if (V.tab === 'rep') { V.more = 0; api('report', Object.assign({}, V.rq || (VIEW.rep(), V.rq)), true).then(function (r) { V.rr = r.report; if (V.tab === 'rep') render(); }, err); }
+  if (V.tab === 'log') api('logs', { day: V.ld }, true).then(function (r) { V.lr = r.rows; if (V.tab === 'log') render(); }, err);
+  if (V.tab === 'guest') { VIEW.guest(); api('guestbook', Object.assign({}, V.gq), true).then(function (r) { V.gr = r.rows; if (V.tab === 'guest') render(); }, err); }
+}
+function err(x) { if (x) toast(x.message, 'e'); }
+function go(t) { V.tab = t; V.rr = V.lr = V.gr = null; close(); render(); scrollTo(0, 0); load(); }
+function csv(name, rows) { save(name, '\ufeff' + rows.map(function (r) { return r.map(function (c) { c = String(c == null ? '' : c); if (/^[=+\-@]/.test(c) && isNaN(c)) c = "'" + c; return '"' + c.replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n'), 'text/csv'); }
+function save(name, txt, type) { if (window.VB_ART) { claude.use('downloads').then(function (d) { if (!d) throw 0; return d.save({ filename: name, data: txt }); }).catch(function () { toast('Chưa tải được tệp', 'e'); }); return; } var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5e3); }
+function print(s, c, tmp) {
+  var b = by(S.branches, s.branch) || by(S.branches, S.branch), l = function (x, y) { return '<div class="l"><span>' + e(x) + '</span><span>' + e(y) + '</span></div>'; };
+  $('#print').innerHTML = '<h2>' + e(b.name) + '</h2><div class="c">' + e(b.address) + (b.phone ? '<br>ĐT: ' + e(b.phone) : '') + '</div><hr><div class="c"><b>' + (tmp ? 'PHIẾU TẠM TÍNH' : 'HOÁ ĐƠN THANH TOÁN') + '</b><br>' + e(s.code || '') + '</div>' + (s.roomNo ? l('Phòng', s.roomNo + ' · ' + K[s.kind]) + l('Khách', s.guests[0].name) + l('Vào', dt(s.in)) : '') + l(tmp ? 'In lúc' : 'Ra', dt(s.out || now())) + '<hr>' + c.lines.map(function (x) { return l(x[0], n0(x[1])); }).join('') + s.items.map(function (i) { return l(i.name + ' x ' + i.qty, n0(i.price * i.qty)); }).join('') + s.missing.map(function (i) { return l('Đền ' + i.name + ' x ' + i.qty, n0(i.price * i.qty)); }).join('') + s.fees.map(function (i) { return l(i.name, n0(i.amount)); }).join('') + (c.discount ? l('Giảm giá', '-' + n0(c.discount)) : '') + '<hr><div class="l" style="font-weight:700;font-size:16px"><span>TỔNG</span><span>' + money(c.total) + '</span></div>' + (tmp && c.paid ? l('Đã trả', n0(c.paid)) + l('Còn lại', n0(c.left)) : '') + '<hr><div class="c">Nhân viên: ' + e(s.outBy || S.me.name) + '<br>Cảm ơn quý khách!</div>'; window.print();
+}
+function invoice(s) { V.inv = s; open(function () { var c = VB.bill(s, s.out); return head(s.roomNo ? 'Hoá đơn phòng ' + s.roomNo : 'Hoá đơn bán lẻ', s.code + ' · ' + dt(s.out) + ' · ' + s.outBy, s.roomNo || 'BL') + (s.guests[0] ? '<p style="margin-bottom:6px"><b>' + e(s.guests[0].name) + '</b> <span class="m">vào ' + dt(s.in) + ' · ' + K[s.kind] + '</span></p>' : '') + c.lines.map(function (x) { return '<div class="li"><span>' + e(x[0]) + '</span><b>' + n0(x[1]) + '</b></div>'; }).join('') + billLines(Object.assign({}, s), Object.assign({}, c, { lines: [], paid: 0 })) + '<div class="tot"><span>Tổng thu</span><span class="n">' + money(c.total) + '</span></div><p class="m" style="margin:10px 0">' + e(s.paid.map(function (p) { return METH[p.method] + ' ' + n0(p.amount) + (p.note ? ' (' + p.note + ')' : ''); }).join(' · ')) + '</p>' + btn('In hoá đơn', 'prInv', '', 'p w', 'print'); }); }
+function editForm(t, r) {
+  var N = !r.id, h = '', sm = '<div class="g g2">'; V.er = r;
+  if (t === 'types') h = fld('Tên loại phòng', 'name', r.name) + sm + fld('Số giờ đầu', 'firstHours', r.firstHours || 1, { num: 1 }) + fld('Giá giờ đầu', 'first', r.first || 0, { money: 1 }) + fld('Mỗi giờ thêm', 'next', r.next || 0, { money: 1 }) + fld('Phí trễ / nhận sớm mỗi giờ', 'late', r.late || 0, { money: 1 }) + fld('Giá qua đêm', 'night', r.night || 0, { money: 1 }) + fld('Giá theo ngày', 'day', r.day || 0, { money: 1 }) + fld('Đêm từ', 'nightIn', r.nightIn || '21:00', { type: 'time' }) + fld('Đêm đến', 'nightOut', r.nightOut || '11:00', { type: 'time' }) + fld('Ngày: giờ nhận', 'dayIn', r.dayIn || '14:00', { type: 'time' }) + fld('Ngày: giờ trả', 'dayOut', r.dayOut || '12:00', { type: 'time' }) + fld('Số khách tiêu chuẩn', 'cap', r.cap || 2, { num: 1 }) + fld('Phụ thu mỗi khách thêm', 'xg', r.xg || 0, { money: 1 }) + fld('Châm chước (phút)', 'grace', r.grace == null ? 10 : r.grace, { num: 1 }) + '</div><p class="m">Khách đang ở giữ giá cũ. Giá mới áp dụng từ lượt nhận phòng sau.</p>';
+  if (t === 'rooms') h = sm + fld('Số phòng', 'no', r.no) + fld('Tầng', 'floor', r.floor || 1, { num: 1 }) + '</div>' + sel('Loại phòng', 'type', r.type, S.types.map(function (x) { return [x.id, x.name]; }));
+  if (t === 'products') h = fld('Tên sản phẩm', 'name', r.name) + sm + fld('Giá bán', 'price', r.price || 0, { money: 1 }) + fld('Giá vốn', 'cost', r.cost || 0, { money: 1 }) + (N ? fld('Tồn đầu', 'stock', 0, { num: 1 }) : '') + fld('Báo hết khi còn', 'min', r.min == null ? 5 : r.min, { num: 1 }) + sel('Hình', 'icon', r.icon, [['bottle', 'Chai'], ['can', 'Lon'], ['cup', 'Ly'], ['bag', 'Gói'], ['towel', 'Khăn']]) + fld('Màu', 'color', r.color || '#5AA9F8', { type: 'color' }) + '</div>';
+  if (t === 'assets') h = fld('Tên đồ', 'name', r.name) + sm + fld('Số lượng mỗi phòng', 'qty', r.qty || 1, { num: 1 }) + fld('Tiền đền mỗi cái', 'price', r.price || 0, { money: 1 }) + '</div>' + sel('Hình', 'icon', r.icon, [['towel', 'Khăn'], ['robe', 'Áo choàng'], ['kettle', 'Ấm'], ['dryer', 'Máy sấy'], ['remote', 'Điều khiển'], ['key', 'Chìa khoá'], ['bed', 'Giường, mền'], ['lock', 'Két sắt'], ['box', 'Khác']]);
+  if (t === 'branches') h = fld('Tên chi nhánh', 'name', r.name) + fld('Địa chỉ', 'address', r.address) + fld('Điện thoại', 'phone', r.phone, { type: 'tel' }) + '<h3>Tài khoản nhận tiền (hiện mã QR)</h3>' + sm + fld('Mã ngân hàng', 'bank', r.bank, { ph: 'VCB, ACB, MB…' }) + fld('Số tài khoản', 'acc', r.acc, { num: 1 }) + '</div>' + fld('Tên chủ tài khoản', 'accName', r.accName) + (N ? sel('Cấu hình ban đầu', 'copy', '', [['', 'Tạo mới theo số tầng, số phòng']].concat(S.branches.map(function (b) { return [b.id, 'Sao chép từ ' + b.name]; }))) + sm + fld('Số tầng', 'floors', 3, { num: 1 }) + fld('Phòng mỗi tầng', 'per', 5, { num: 1 }) + '</div>' : '');
+  if (t === 'users') h = fld('Họ tên', 'name', r.name) + sm + fld('Tên đăng nhập', 'login', r.login) + fld(N ? 'Mật khẩu (từ 6 ký tự)' : 'Mật khẩu mới (nếu đổi)', 'pw', '', { type: 'password', ac: 'new-password' }) + '</div>' + sel('Vai trò', 'role', r.role || 'desk', Object.keys(ROLES).map(function (k) { return [k, ROLES[k]]; })) + '<div><b>Làm việc tại</b>' + S.branches.map(function (b) { return '<label class="ck"><input type="checkbox" name="branches" data-arr="1" value="' + b.id + '" ' + ((r.branches || [S.branch]).indexOf(b.id) >= 0 ? 'checked' : '') + '>' + e(b.name) + '</label>'; }).join('') + '</div>';
+  open(function () { return head(N ? 'Thêm mới' : 'Chỉnh sửa', by(S.branches, S.branch).name) + '<div class="g">' + h + btn('Lưu', 'saveRow', t, 'p w', 'ok') + (N ? '' : t === 'users' ? btn(r.active ? 'Khoá tài khoản' : 'Mở khoá tài khoản', 'delRow', t, 'w ' + (r.active ? 'rd' : '')) : btn(V.sure ? 'Bấm lần nữa để xoá' : t === 'branches' ? 'Đóng chi nhánh' : 'Xoá', 'delRow', t, 'rd w')) + '</div>'; });
+}
+function saveRow(t, row, msg) { return t === 'users' ? act('saveUser', { row: row }, msg) : t === 'branches' ? act('saveBranch', { row: row }, msg) : act('save', { table: t, row: row }, msg); }
+
+var DO = {
+  bg: function (x, el, ev) { if (ev.target === el) close(); }, close: close, tab: go, menu: function () { var t = tabs(); open(function () { return head('Menu') + '<div class="g g2">' + t.all.filter(function (x) { return t.main.indexOf(x[0]) < 0; }).map(function (x) { return btn(x[1], 'tab', x[0], '', x[2]); }).join('') + btn('Nền sáng / tối', 'theme', '', '', 'moon') + '</div>'; }); },
+  theme: function () { var d = document.documentElement.classList.toggle('dark'); LS.set('vb_dark', d ? 1 : 0); close(); render(); },
+  branches: function () { if (S.branches.length < 2 && rank() < 3) return; open(function () { return head('Chọn chi nhánh') + '<div class="g">' + S.branches.map(function (b) { var o = by(S.all, b.id); return '<button class="card row" style="text-align:left;' + (b.id === S.branch ? 'outline:2px solid var(--blue)' : '') + '" data-do="branch" data-x="' + b.id + '"><span class="ic" style="background:var(--redS);color:var(--redT)">' + I('build') + '</span><div class="f1"><b>' + e(b.name) + '</b><div class="m">' + e(o ? o.busy + '/' + o.rooms + ' phòng có khách' : b.address) + '</div></div></button>'; }).join('') + (rank() > 2 ? btn('Thêm chi nhánh', 'addBranch', '', 'w', 'plus') : '') + '</div>'; }); },
+  addBranch: function () { V.set = 'branches'; go('set'); editForm('branches', {}); },
+  branch: function (x) { V.stay = ''; V.cart = {}; V.miss = {}; api('sync', { branch: x }).then(function () { go(V.tab); }, function () { }); },
+  fil: function (x) { V.fil = V.fil === x ? '' : x; render(); }, pick: function (x) { V.stay = x; V.miss = {}; render(); }, more: function () { V.more = 1; render(); }, setTab: function (x) { V.set = x; render(); },
+  room: function (id) {
+    var r = by(S.rooms, id), x = roomState(r); if (x.s && rank()) return staySheet(x.s.id); if (x.s) return toast('Phòng đang có khách');
+    if (x.c === 'free' && rank()) return open(function () { return head('Phòng ' + r.no + ' đang trống', (by(S.types, r.type) || {}).name, r.no) + '<div class="g">' + btn('Nhận phòng', 'ck', id, 'p w', 'ok') + btn('Đặt trước', 'bookNew', id, 'w', 'cal') + '<div class="g g2">' + btn('Cần dọn', 'rs', id + '|dirty', '', 'sun') + btn('Báo hỏng', 'fix', id, '', 'fix') + '</div></div>'; });
+    if (x.k && rank()) return bkSheet(x.k.id);
+    open(function () { return head('Phòng ' + r.no, { dirty: 'Đang chờ dọn', fix: 'Bảo trì: ' + r.note, free: 'Sẵn sàng', book: 'Có khách đặt trước' }[x.c], r.no) + '<div class="g">' + (x.c === 'dirty' || x.c === 'fix' ? btn(x.c === 'fix' ? 'Sửa xong, cho đón khách' : 'Đã dọn xong', 'rs', id + '|ready', 'gr w', 'ok') : btn('Cần dọn', 'rs', id + '|dirty', 'w', 'sun')) + (x.c === 'fix' ? '' : btn('Báo hỏng, bảo trì', 'fix', id, 'w', 'fix')) + '</div>'; });
+  },
+  rs: function (x) { x = x.split('|'); act('roomState', { room: x[0], state: x[1] }, x[1] === 'ready' ? 'Phòng đã sẵn sàng' : 'Đã chuyển sang cần dọn'); },
+  fix: function (id) { ask('Báo hỏng phòng ' + by(S.rooms, id).no, '', fld('Hư hỏng gì', 'note', '', { ph: 'Máy lạnh không mát' }), 'Chuyển sang bảo trì', 'p', function (f) { act('roomState', { room: id, state: 'fix', note: f.note }, 'Đã ghi nhận'); }); },
+  ck: function (id) { checkin(by(S.rooms, id)); }, ckKind: function (x) { keepGuests(); CK.kind = x; open(M); }, ckN: function (x) { keepGuests(); CK.nights = Math.max(1, Math.min(90, CK.nights + Number(x))); open(M); },
+  gAdd: function () { keepGuests(); CK.guests.push({ name: '' }); open(M); }, gMore: function () { keepGuests(); CK.more = 1; open(M); }, pmCk: function (x) { keepGuests(); V.pm = x; open(M); }, pmBk: function (x) { keepBook(); V.pm = x; open(M); }, pm: function (x) { V.pm = x; open(M); },
+  ckGo: function () { keepGuests(); act('checkin', { room: CK.room.id, kind: CK.kind, nights: CK.nights, guests: CK.guests, phone: CK.phone, note: CK.note, booking: CK.booking && CK.booking.id, pay: one(V.pm, CK.pre) }, 'Đã nhận phòng ' + CK.room.no); },
+  stay: staySheet, gEdit: function (id) { var s = by(S.stays, id); CK = { guests: s.guests.map(function (g) { return Object.assign({}, g); }), phone: s.phone, note: s.note, more: 1 }; open(function () { return head('Thông tin khách', 'Phòng ' + s.roomNo) + '<div class="g">' + guestPart() + fld('Ghi chú', 'note', CK.note) + btn('Lưu', 'gSave', id, 'p w', 'ok') + '</div>'; }); }, gSave: function (id) { keepGuests(); act('guests', { stay: id, guests: CK.guests, phone: CK.phone, note: CK.note }, 'Đã lưu'); },
+  goOut: function (id) { V.stay = id; V.miss = {}; go('out'); }, goBar: function (id) { V.stay = id; go('bar'); },
+  mv: function (id) { var s = by(S.stays, id), l = S.rooms.filter(function (r) { return roomState(r).c === 'free'; }); if (!l.length) return toast('Không còn phòng trống', 'e'); ask('Đổi phòng ' + s.roomNo, 'Khác loại phòng thì tính theo giá phòng mới', sel('Chuyển sang', 'room', '', l.map(function (r) { return [r.id, r.no + ' · ' + (by(S.types, r.type) || {}).name]; })), 'Đổi phòng', 'p', function (f) { act('move', { stay: id, room: f.room }, 'Đã đổi phòng'); }); },
+  kd: function (id) { var s = by(S.stays, id); ask('Đổi kiểu thuê', 'Phòng ' + s.roomNo, sel('Kiểu thuê', 'kind', s.kind, [['hour', K.hour], ['night', K.night], ['day', K.day]]) + fld('Số ngày (nếu theo ngày)', 'nights', s.nights, { num: 1 }), 'Lưu', 'p', function (f) { act('kind', { stay: id, kind: f.kind, nights: f.nights }, 'Đã đổi'); }); },
+  fee: function (id) { ask('Phụ thu', 'Phòng ' + by(S.stays, id).roomNo, fld('Nội dung', 'name', '', { ph: 'Giặt ủi, thuê xe máy…' }) + fld('Số tiền', 'amount', '', { money: 1 }), 'Cộng vào hoá đơn', 'p', function (f) { act('fee', { stay: id, name: f.name, amount: f.amount }, 'Đã cộng phụ thu'); }); },
+  disc: function (id) { var s = by(S.stays, id); ask('Giảm giá', 'Phòng ' + s.roomNo, fld('Số tiền giảm', 'amount', s.discount || '', { money: 1 }) + fld('Lý do', 'note', s.discNote), 'Áp dụng', 'p', function (f) { act('discount', { stay: id, amount: f.amount, note: f.note }, 'Đã cập nhật'); }); },
+  prepay: function (id) { ask('Thu trước', 'Phòng ' + by(S.stays, id).roomNo, fld('Số tiền', 'amount', '', { money: 1 }) + sel('Hình thức', 'method', 'cash', METHS), 'Thu tiền', 'gr', function (f) { act('pay', { stay: id, pay: one(f.method, f.amount) }, 'Đã thu ' + money(f.amount)); }); },
+  vd: function (id) { ask('Huỷ lượt phòng ' + by(S.stays, id).roomNo, 'Dùng khi nhận nhầm phòng. Tiền đã thu sẽ được hoàn, minibar trả về kho', fld('Lý do', 'note', ''), 'Huỷ lượt này', 'rd', function (f) { act('voidStay', { stay: id, note: f.note }, 'Đã huỷ lượt'); }); },
+  add: function (pid) { if (!V.stay || !by(S.stays, V.stay)) { V.cart[pid] = (V.cart[pid] || 0) + 1; return render(); } act('item', { stay: V.stay, pid: pid, q: 1 }, 'Đã cộng vào tiền phòng'); }, dec: function (pid) { act('item', { stay: V.stay, pid: pid, q: -1 }, 'Đã bớt, hàng về kho'); }, cartDec: function (p) { V.cart[p]--; if (!V.cart[p]) delete V.cart[p]; render(); },
+  sell: function (t) { t = Number(t); if (!S.shift) return needShift(); V.pm = 'cash'; open(function () { return head('Thu tiền bán lẻ') + '<div class="g"><div class="est"><div class="m">Cần thu</div><div class="n">' + money(t) + '</div></div><div>' + payBox(t, 'Minibar') + '</div>' + btn('Đã nhận đủ tiền', 'sellGo', t, 'gr w', 'ok') + '</div>'; }); },
+  sellGo: function (t) { act('sell', { items: Object.keys(V.cart).map(function (k) { return { pid: k, q: V.cart[k] }; }), pay: payVal(Number(t)) }, 'Đã thu tiền').then(function (r) { if (r) { V.cart = {}; render(); invoice(r.invoice); } }); },
+  miss: function (id) { var a = by(S.assets, id); V.miss[id] = ((V.miss[id] || 0) + 1) % (a.qty + 1); render(); },
+  payOut: function () { var s = by(S.stays, V.stay), c = VB.bill(fake(s), now()), L = c.left; if (!S.shift && L) return needShift(); V.pm = 'cash'; open(function () { return head('Trả phòng ' + s.roomNo, s.guests[0].name, s.roomNo, 'r') + '<div class="g"><div class="est"><div class="m">' + (L > 0 ? 'Cần thu' : L < 0 ? 'Hoàn lại khách' : 'Khách đã trả đủ') + '</div><div class="n">' + money(Math.abs(L)) + '</div></div>' + (L > 0 ? '<div>' + payBox(L, 'Phong ' + s.roomNo) + '</div>' : L < 0 ? sel('Hoàn bằng', 'refund', 'cash', METHS) : '') + btn(L > 0 ? 'Đã nhận đủ tiền, trả phòng' : 'Trả phòng', 'outGo', L, 'gr w', 'ok') + '</div>'; }); },
+  outGo: function (L) { L = Number(L); act('checkout', { stay: V.stay, missing: Object.keys(V.miss).map(function (k) { return { id: k, q: V.miss[k] }; }), expect: L, pay: L > 0 ? payVal(L) : {}, refund: ($('[name=refund]') || {}).value }, 'Đã trả phòng').then(function (r) { if (r) { V.stay = ''; V.miss = {}; render(); invoice(r.invoice); } else close(); }); },
+  inv: function (id) { api('invoice', { id: id }).then(function (r) { invoice(r.invoice); }, function () { }); }, prInv: function () { print(V.inv, VB.bill(V.inv, V.inv.out)); }, printTmp: function (id) { var s = fake(by(S.stays, id)); print(s, VB.bill(s, now()), true); },
+  bookNew: function (id) { bookForm(by(S.rooms, id)); }, bookGo: function () { keepBook(); var f = V.bf, a = f.from.split('T'); if (!a[1]) return toast('Chọn giờ đến', 'e'); act('book', { room: f.room, kind: f.kind, nights: f.nights, from: VB.at(a[0], a[1]), name: f.name, phone: f.phone, source: f.source, note: f.note, pay: one(V.pm, f.dep) }, 'Đã giữ phòng'); },
+  bk: bkSheet, bkIn: function (id) { var k = by(S.bookings, id), r = by(S.rooms, k.room), x = roomState(r); if (x.c !== 'free' && x.c !== 'book') return toast('Phòng ' + r.no + ' chưa sẵn sàng', 'e'); checkin(r, k); },
+  bkEnd: function (x) { x = x.split('|'); var k = by(S.bookings, x[0]); act('bookEnd', { id: k.id, noshow: x[1] === 'n', refund: x[1] === 'r' }, 'Đã cập nhật'); },
+  shiftOpen: function () { act('shiftOpen', { cash: form($('#so')).cash }, 'Đã mở ca'); },
+  shiftClose: function () { var h = S.shift; ask('Chốt ca', 'Sổ sách: két phải có ' + money(h.drawer), fld('Tiền mặt đếm được', 'count', h.drawer, { money: 1 }) + fld('Nộp cho chủ', 'handover', 0, { money: 1 }) + fld('Ghi chú (bắt buộc nếu lệch)', 'note', ''), 'Chốt ca', 'p', function (f) { act('shiftClose', f, 'Đã chốt ca'); }); },
+  cashNew: function () { ask('Phiếu thu / chi', '', sel('Loại', 'dir', -1, [[-1, 'Chi tiền'], [1, 'Thu tiền']]) + sel('Khoản', 'cat', '', ['Điện nước', 'Sửa chữa', 'Lương, tạm ứng', 'Giặt ủi', 'Nộp chủ', 'Khác'].map(function (x) { return [x, x]; })) + fld('Số tiền', 'amount', '', { money: 1 }) + sel('Hình thức', 'method', 'cash', METHS) + fld('Nội dung', 'note', ''), 'Lưu phiếu', 'p', function (f) { f.dir = Number(f.dir); act('cash', f, 'Đã lưu phiếu'); }); },
+  stIn: function (id) { var p = by(S.products, id); ask('Nhập ' + p.name, 'Đang tồn ' + p.stock, fld('Số lượng nhập', 'q', '', { num: 1 }) + fld('Tổng tiền hàng', 'cost', '', { money: 1 }) + '<label class="ck"><input type="checkbox" name="paid" checked>Trả tiền ngay từ quỹ của ca</label>' + sel('Hình thức', 'method', 'cash', METHS) + fld('Ghi chú', 'note', ''), 'Nhập kho', 'p', function (f) { f.q = val(f.q); act('stock', Object.assign(f, { pid: id, mode: 'in' }), 'Đã nhập kho'); }); },
+  stSet: function (id) { var p = by(S.products, id); ask('Kiểm kho ' + p.name, 'Sổ sách còn ' + p.stock, fld('Đếm thực tế', 'q', p.stock, { num: 1 }) + fld('Lý do lệch', 'note', ''), 'Cập nhật tồn', 'p', function (f) { act('stock', { pid: id, mode: 'set', q: val(f.q), note: f.note }, 'Đã cập nhật'); }); },
+  stockLog: function () { api('stockLog').then(function (r) { open(function () { return head('Lịch sử kho', '200 lần gần nhất') + (r.rows.map(function (x) { return '<div class="li"><div class="f1"><b>' + e(x.name) + '</b><div class="m">' + dt(x.at) + ' · ' + e(x.kind) + ' · ' + e(x.by) + (x.note ? ' · ' + e(x.note) : '') + '</div></div><b>' + (x.qty > 0 ? '+' : '') + x.qty + ' → ' + x.left + '</b></div>'; }).join('') || '<div class="empty">Chưa có biến động</div>'); }); }, function () { }); },
+  preset: function (x) { var d = VB.dayOf(now()), f = d, t = d; if (x === '7') f = VB.addDay(d, -6); if (x === 'm') f = d.slice(0, 8) + '01'; if (x === 'l') { t = VB.addDay(d.slice(0, 8) + '01', -1); f = t.slice(0, 8) + '01'; } V.rq = { from: f, to: t, branch: V.rq.branch, k: x }; load(); },
+  rGo: function () { V.rq = Object.assign({ branch: S.branch }, form($('#rng'))); load(); }, gGo: function () { V.gq = form($('#rng')); load(); },
+  rCsv: function () { csv('doanh-thu_' + V.rq.from + '_' + V.rq.to + '.csv', [['Mã', 'Phòng', 'Khách', 'Kiểu', 'Vào', 'Ra', 'Tiền phòng', 'Minibar', 'Đền bù', 'Tổng', 'Nhân viên']].concat(V.rr.invoices.map(function (s) { return [s.code, s.roomNo, s.name, K[s.kind], iso(s.in).slice(0, 16).replace('T', ' '), iso(s.out).slice(0, 16).replace('T', ' '), s.room, s.bar, s.comp, s.total, s.by]; }))); },
+  gCsv: function () { if (V.gr) csv('so-khach_' + V.gq.from + '_' + V.gq.to + '.csv', [['Họ tên', 'Giấy tờ', 'Ngày sinh', 'Địa chỉ', 'Quốc tịch', 'Phòng', 'Đến', 'Đi', 'Điện thoại']].concat(V.gr.map(function (g) { return [g.name, g.idno ? "'" + g.idno : '', g.dob, g.addr, g.nat, g.room, iso(g.in).slice(0, 16).replace('T', ' '), g.out ? iso(g.out).slice(0, 16).replace('T', ' ') : '', g.phone ? "'" + g.phone : '']; }))); },
+  edit: function (id) { V.sure = 0; editForm(V.set, id ? by(S[V.set], id) : {}); }, saveRow: function (t) { var f = form(); saveRow(t, Object.assign({}, V.er.id ? { id: V.er.id, active: V.er.active } : {}, f), 'Đã lưu'); },
+  delRow: function (t) { if (t === 'users') return saveRow(t, Object.assign({}, V.er, form(), { active: !V.er.active }), 'Đã cập nhật'); if (!V.sure) { V.sure = 1; return editForm(t, V.er); } saveRow(t, Object.assign({}, V.er, { active: false }), 'Đã xoá'); },
+  passwd: function () { ask('Đổi mật khẩu', '', fld('Mật khẩu cũ', 'old', '', { type: 'password', ac: 'current-password' }) + fld('Mật khẩu mới (từ 6 ký tự)', 'pw', '', { type: 'password', ac: 'new-password' }), 'Đổi mật khẩu', 'p', function (f) { act('passwd', f, 'Đã đổi mật khẩu'); }); },
+  backup: function () { api('backup').then(function (r) { save('vb-hotel-sao-luu-' + VB.dayOf(now()) + '.json', JSON.stringify(r.backup), 'application/json'); }, function () { }); },
+  logout: function () { var f = function () { token = ''; LS.del('vb_' + mode); S = null; close(); gate(); }; raw('logout').then(f, f); }, askGo: function () { V.go(form()); },
+  login: function () { var f = form($('.gate')); api('login', f).then(enter, function () { }); }, setup: function () { var f = form($('.gate')); f.floors = val(f.floors); f.per = val(f.per); api('setup', f).then(enter, function () { }); }
+};
+function needShift() { toast('Mở ca trước khi thu tiền', 'e'); go('shift'); }
+function keepBook() { if ($('.sheet')) Object.assign(V.bf, form()); }
+function bkSheet(id) { open(function () { var k = by(S.bookings, id); if (!k) return head('Đặt phòng đã xử lý'); return head(k.name, dt(k.from) + ' → ' + dt(k.to) + ' · ' + K[k.kind], k.roomNo) + '<div class="g"><div class="m">' + e([k.phone, k.source, k.note, 'người nhận: ' + k.by].filter(Boolean).join(' · ')) + '</div>' + (k.deposit ? '<div class="al b">Đã cọc ' + money(k.deposit) + ' (' + METH[k.method] + ')</div>' : '') + btn('Khách đến, nhận phòng', 'bkIn', id, 'p w', 'ok') + '<div class="g g2">' + (k.deposit ? btn('Huỷ, hoàn cọc', 'bkEnd', id + '|r', '') + btn('Huỷ, giữ cọc', 'bkEnd', id + '|k', '') : btn('Huỷ đặt phòng', 'bkEnd', id + '|k', '')) + btn('Khách không đến', 'bkEnd', id + '|n', 'rd') + '</div>' + (k.deposit ? '<p class="m">"Khách không đến" sẽ giữ lại tiền cọc và tính vào doanh thu.</p>' : '') + '</div>'; }); }
+
+/* ---- cổng vào ---- */
+function gateBox(t, s, b) { $('#root').innerHTML = '<div class="gate"><div class="card g"><div class="row"><div class="logo" style="width:54px;height:54px">' + I('build') + '</div><div><h2>' + e(t) + '</h2><div class="m">' + e(s) + '</div></div></div>' + b + '</div></div>'; }
+function gate() {
+  if (!mode || mode === 'demo') return front(); gateBox('VB Hotel Manager', 'Đang kết nối…', '');
+  raw('status').then(function (r) {
+    if (r.error) throw new Error(r.error); var bk = mode === 'web' && !API_URL ? btn('Quay lại', 'front', '', 'w') : '';
+    if (r.ready) gateBox('VB Hotel Manager', 'Đăng nhập để vào quầy', fld('Tên đăng nhập', 'login', '', { ac: 'username', at: ' autocapitalize="none"' }) + fld('Mật khẩu', 'pw', '', { type: 'password', ac: 'current-password' }) + btn('Đăng nhập', 'login', '', 'p w', 'ok') + bk);
+    else gateBox('Thiết lập lần đầu', 'Tạo tài khoản chủ và chi nhánh đầu tiên', (r.code ? fld('Mã thiết lập', 'code', '') : '') + fld('Tên chủ', 'name', '') + fld('Tên đăng nhập', 'login', '', { ac: 'username', at: ' autocapitalize="none"' }) + fld('Mật khẩu (từ 6 ký tự)', 'pw', '', { type: 'password', ac: 'new-password' }) + fld('Tên chi nhánh', 'branch', '', { ph: 'Khách sạn A' }) + '<div class="g g2">' + fld('Số tầng', 'floors', 4, { num: 1 }) + fld('Phòng mỗi tầng', 'per', 5, { num: 1 }) + '</div>' + btn('Bắt đầu dùng', 'setup', '', 'p w', 'ok') + bk);
+  }).catch(function (x) { gateBox('Chưa kết nối được', x.message, btn('Thử lại', 'retry', '', 'p w') + (mode === 'web' ? btn('Quay lại', 'front', '', 'w') : '')); });
+}
+DO.retry = gate; DO.front = front;
+function front() { mode = ''; LS.del('vb_mode'); if (window.VB_DEMO) VB_DEMO.front(); }
+function enter(r) { token = r.token; LS.set('vb_' + mode, token); LS.set('vb_mode', mode); start(); }
+function start() { api('sync', { branch: LS.get('vb_branch') }, true).then(function () { V.tab = rank() ? 'dash' : 'map'; render(); }, function (x) { if (token) gateBox('Chưa kết nối được', x.message, btn('Thử lại', 'again', '', 'p w')); }); }
+DO.again = start;
+/* ---- bản dùng thử: chạy ngay trong trình duyệt ---- */
+var dk = 'vb_demo_db', dd = null, uid = function () { return Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6); };
+function denv(t) { return { now: function () { return t || Date.now(); }, uid: uid, hash: function (p, s) { return p + '#' + s; }, sha: function (x) { return x; } }; }
+function dsave() { var o = {}; VB.TABLES.forEach(function (t) { o[t] = dd.all(t); }); LS.set(dk, JSON.stringify(o)); }
+function seed() {
+  dd = VB.MemDB(function () { return []; }); var T = Date.now(), sd = 7, rnd = function () { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }, tk, ev = [], R = function (a, p, t) { try { return VB.run(dd, denv(t), { a: a, p: p, t: tk }); } catch (x) { if (x.user) return null; throw x; } };
+  var day0 = VB.addDay(VB.dayOf(T), -7), t0 = VB.at(day0, '07:00'); tk = R('setup', { name: 'Anh Chủ', login: 'chu', pw: 'dungthu', branch: 'VB Hotel Phú Thọ Hòa', floors: 4, per: 5 }, t0).token;
+  R('saveBranch', { row: { name: 'VB Hotel Tân Phú', address: 'Chi nhánh mẫu số 2', floors: 3, per: 5 } }, t0); var bs = dd.all('branches'); bs[0].address = 'Chi nhánh mẫu số 1';
+  dd.all('products').forEach(function (p) { p.stock += 90; });
+  [['Chị Mai', 'quanly', 'manager'], ['Lan', 'letan', 'desk'], ['Cô Bảy', 'buongphong', 'clean']].forEach(function (u) { R('saveUser', { row: { name: u[0], login: u[1], pw: 'dungthu', role: u[2], branches: bs.map(function (b) { return b.id; }) } }, t0); });
+  ['quanly', 'letan', 'buongphong', 'chu'].forEach(function (l) { dtok[l] = R('login', { login: l, pw: 'dungthu' }, T).token; }); tk = dtok.letan;
+  var NM = ['Trần Minh Khoa', 'Lê Thị Hồng', 'Nguyễn Quốc Bảo', 'Phạm Thu Trang', 'Võ Thành Đạt', 'Đặng Ngọc Ánh', 'Bùi Văn Tài', 'Hồ Thanh Tâm', 'Đỗ Hải Yến', 'Ngô Gia Huy'];
+  bs.forEach(function (b, bi) {
+    var rooms = dd.all('rooms', function (r) { return r.branch === b.id; }), pr = dd.all('products', function (r) { return r.branch === b.id; }), as = dd.all('assets', function (r) { return r.branch === b.id; });
+    for (var d = 0; d <= 7; d++) (function (dy, d) {
+      if (d) ev.push([VB.at(dy, '06:50'), function (t) { var h = dd.all('shifts', function (s) { return s.branch === b.id && s.status === 'open'; })[0]; if (!h) return; var x = h.openCash; dd.all('cash', function (c) { return c.shift === h.id && c.method === 'cash'; }).forEach(function (c) { x += c.dir * c.amount; }); R('shiftClose', { branch: b.id, count: x, handover: Math.max(0, x - 1e6) }, t); }]);
+      ev.push([VB.at(dy, '07:00'), function (t) { R('shiftOpen', { branch: b.id, cash: 1e6 }, t); }]);
+      if (d % 3 === 1) ev.push([VB.at(dy, '10:05'), function (t) { R('cash', { branch: b.id, dir: -1, amount: 180000 + d * 20000, method: 'cash', cat: 'Giặt ủi', note: 'Giặt ga, khăn' }, t); }]);
+    })(VB.addDay(day0, d), d);
+    rooms.forEach(function (r, ri) {
+      var t = t0 + (0.5 + rnd() * 5) * 36e5;
+      while (t < T - 9e5) (function (ti) {
+        var h = new Date(ti + 252e5).getUTCHours(), k = h >= 20 || h < 4 ? 'night' : h >= 13 && rnd() < .4 ? 'day' : 'hour', len = k === 'hour' ? 1 + rnd() * 3 : k === 'night' ? (h >= 20 ? 24 - h + 7 + rnd() * 3 : 9 - h) : 24 - h + 8 + rnd() * 3.5, to = ti + len * 36e5, box = {};
+        ev.push([ti, function (n) { var x = R('checkin', { room: r.id, kind: k, guests: [{ name: NM[Math.floor(rnd() * 10)], idno: '0790••••' + (1000 + Math.floor(rnd() * 8999)) }] }, n); box.s = x && x.stay; }]);
+        for (var i = 0; i < Math.floor(rnd() * 3.4); i++) ev.push([ti + (.2 + rnd() * .5) * 36e5, function (n) { if (box.s) R('item', { stay: box.s, pid: pr[Math.floor(rnd() * rnd() * pr.length)].id, q: 1 }, n); }]);
+        ev.push([to, function (n) { if (!box.s) return; var m = rnd() < .06 ? [{ id: as[Math.floor(rnd() * as.length)].id, q: 1 }] : [], s = Object.assign({}, dd.get('stays', box.s), { missing: m.map(function (z) { var a = dd.get('assets', z.id); return { price: a.price, qty: 1 }; }) }), L = VB.bill(s, n).left, p = {}; p[rnd() < .55 ? 'cash' : 'transfer'] = L; R('checkout', { stay: box.s, missing: m, expect: L, pay: p }, n); }]);
+        ev.push([to + 25 * 6e4, function (n) { R('roomState', { room: r.id, state: 'ready' }, n); }]);
+        t = to + (.6 + rnd() * (bi ? 9 : 5)) * 36e5;
+      })(t);
+    });
+  });
+  ev.filter(function (x) { return x[0] < T; }).sort(function (a, b) { return a[0] - b[0]; }).forEach(function (x) { x[1](x[0]); });
+  bs.forEach(function (b) { if (!dd.all('shifts', function (s) { return s.branch === b.id && s.status === 'open'; }).length) R('shiftOpen', { branch: b.id, cash: 1e6 }, T - 6e4);
+    var fr = dd.all('rooms', function (r) { return r.branch === b.id && r.state === 'ready' && !dd.all('stays', function (s) { return s.room === r.id && s.status === 'open'; }).length; }); if (fr[0]) R('book', { room: fr[0].id, kind: 'day', nights: 1, from: T + 2 * 36e5, name: 'Lý Hoàng Nam', phone: '', source: 'Gọi điện', pay: { transfer: 100000 } }, T); if (fr[1] && b === bs[1]) R('roomState', { room: fr[1].id, state: 'fix', note: 'Máy lạnh không mát' }, T); });
+  LS.set('vb_demo_tok', JSON.stringify(dtok)); dsave();
+}
+var dtok = {};
+demo = function (req) {
+  if (!dd) { var j = LS.get(dk); try { j = JSON.parse(j); dtok = JSON.parse(LS.get('vb_demo_tok')) || {}; } catch (x) { j = null; } if (j && j.users) dd = VB.MemDB(function (t) { return j[t]; }); else seed(); }
+  try { var r = VB.run(dd, denv(), JSON.parse(JSON.stringify(req))); if (req.a !== 'sync') dsave(); return JSON.parse(JSON.stringify(r)); } catch (x) { if (x.user) return { error: x.message }; throw x; }
+};
+function demoIn(l) { mode = 'demo'; if (!dd) demo({ a: 'status' }); token = dtok[l || 'chu']; if (demo({ a: 'sync', t: token }).auth) { token = dtok[l || 'chu'] = demo({ a: 'login', p: { login: l || 'chu', pw: 'dungthu' } }).token || ''; LS.set('vb_demo_tok', JSON.stringify(dtok)); if (!token) return DO.demoReset(); } LS.set('vb_demo', token); LS.set('vb_mode', 'demo'); start(); }
+Object.assign(DO, {
+  demoIn: function () { gateBox('VB Hotel Manager', 'Đang tạo dữ liệu mẫu…', ''); setTimeout(demoIn, 30); },
+  demoReset: function () { LS.del(dk); dd = null; V.stay = ''; demo({ a: 'status' }); if (!dd.all('users').length) return; demoIn(); toast('Đã làm lại dữ liệu mẫu', 'k'); },
+  demoRole: function () { open(function () { return head('Xem thử theo vai trò') + '<div class="g">' + [['chu', 'Chủ: xem hết mọi chi nhánh'], ['quanly', 'Quản lý: báo cáo, giảm giá, bảng giá'], ['letan', 'Lễ tân: nhận, trả phòng, thu tiền'], ['buongphong', 'Buồng phòng: chỉ thấy phòng cần dọn']].map(function (x) { return btn(x[1], 'demoAs', x[0], 'w'); }).join('') + btn('Thoát bản dùng thử', 'front', '', 'w rd', 'out') + '</div>'; }); },
+  demoAs: function (l) { close(); V.stay = ''; demoIn(l); },
+  link: function () { var u = form($('.gate')).url.trim(); if (!/^https:\/\/script\.google\.com\/(a\/)?macros\/.+\/exec$/.test(u)) return toast('Dán đúng link Apps Script kết thúc bằng /exec', 'e'); LS.set('vb_url', u); mode = 'web'; token = LS.get('vb_web') || ''; gate(); }
+});
+window.VB_DEMO = { front: function () { S = null; close(); if (window.VB_ART) return gateBox('VB Hotel Manager', 'Quản lý khách sạn, nhà nghỉ nhiều chi nhánh', btn('Vào với vai trò Chủ', 'demoAs', 'chu', 'p w', 'dash') + btn('Quản lý', 'demoAs', 'quanly', 'w') + btn('Lễ tân', 'demoAs', 'letan', 'w') + btn('Buồng phòng', 'demoAs', 'buongphong', 'w') + '<p class="m">Dữ liệu mẫu, lưu riêng trên máy này.</p>'); gateBox('VB Hotel Manager', 'Quản lý khách sạn, nhà nghỉ nhiều chi nhánh', btn('Xem bản dùng thử', 'demoIn', '', 'p w', 'dash') + '<p class="m">Dữ liệu mẫu, lưu riêng trên máy này. Không nhập khách thật vào bản dùng thử.</p><hr style="border:0;border-top:1px solid var(--line)"><h3>Dùng thật với Google Sheets</h3>' + fld('Link Apps Script của khách sạn', 'url', LS.get('vb_url') || '', { type: 'url', ph: 'https://script.google.com/macros/s/…/exec' }) + btn('Kết nối', 'link', '', 'gr w', 'sheet')); } };
+document.addEventListener('click', function (ev) { var b = ev.target.closest('[data-do]'); if (!b || b.disabled) return; var f = DO[b.dataset.do]; if (f) f(b.dataset.x, b, ev); });
+document.addEventListener('input', function (ev) { var x = ev.target; if (x.hasAttribute('data-money')) { var v = val(x.value); x.value = v ? n0(v) : ''; if (x.name === 'mixcash') V.mix = v; } if (x.hasAttribute('data-id') && x.value.split('|').length > 5) { var q = x.value.split('|'), g = x.closest('[data-g]'), i = [].indexOf.call(document.querySelectorAll('[data-g]'), g); keepGuests(); Object.assign(CK.guests[i], { idno: q[0], name: q[2], dob: q[3].replace(/^(\d\d)(\d\d)(\d{4})$/, '$1/$2/$3'), addr: q[5] }); CK.more = 1; open(M); toast('Đã đọc CCCD', 'k'); } });
+document.addEventListener('change', function (ev) { var x = ev.target; if (x.hasAttribute('data-re')) { keepBook(); open(M); } if (x.id === 'ld') { V.ld = x.value; load(); } });
+document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') close(); if (ev.key === 'Enter' && ev.target.tagName === 'INPUT' && !ev.target.hasAttribute('data-id')) { var b = (ev.target.closest('.sheet,.gate,#so') || document.createElement('i')).querySelector('.btn.p.w,.btn.gr.w'); if (b) b.click(); } });
+function idle() { var a = document.activeElement; return S && !M && !busy && !document.hidden && !(a && /INPUT|SELECT|TEXTAREA/.test(a.tagName)); }
+setInterval(function () { var c = $('#clk'); if (c && S) c.innerHTML = I('clock') + tm(now()); }, 5e3);
+setInterval(function () { if (idle()) api('sync', {}, true).then(function () { if (idle() && ['rep', 'log', 'guest', 'set', 'shift'].indexOf(V.tab) < 0) render(); }, function () { }); }, 2e4);
+if (LS.get('vb_dark') === '1') document.documentElement.classList.add('dark');
+if (window.google && google.script && google.script.run) mode = 'gas'; else if (API_URL) mode = 'web'; else mode = LS.get('vb_mode') || '';
+if (mode === 'demo' && !demo) mode = '';
+token = mode ? LS.get('vb_' + mode) || '' : ''; if (token) start(); else gate();
+})();
+</script>
+</body>
+</html>
